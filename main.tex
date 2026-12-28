@@ -1,0 +1,1603 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,textwidth=6.04in,textheight=9.00in,centering,footskip=30pt]{geometry}
+\usepackage[hidelinks,allbordercolors={0 0 0},bookmarksnumbered=true]{hyperref}
+\hypersetup{
+ pdftitle={Minimal log discrepancies on smooth and finite quotient germs in fixed dimension},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfsubject={Ascending chain conditions and boundedness of computing divisors},
+ pdfkeywords={minimal log discrepancy, quotient singularities, jet schemes, local complete intersections}
+}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ac}{\operatorname{ac}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\mld}{\operatorname{mld}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\MN}{Musta\c{t}\u{a}--Nakamura}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.4em
+
+\title{Minimal log discrepancies on smooth and\\
+finite quotient germs in fixed dimension}
+\author{Qian Peng\thanks{Corresponding author. E-mail: \texttt{qianpeng@student.unimelb.edu.au}.}
+\and Peiwei Wu}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each fixed dimension \(d\ge2\), we prove the ascending chain
+condition for minimal log discrepancies at closed points of smooth
+complex germs and finite quotient germs. Boundary coefficients and
+ideal exponents belong to a fixed set satisfying the descending chain
+condition. We bound the ambient log discrepancy of a computing divisor
+or a negative witness independently of the group order. We also prove
+uniform ideal-adic constancy. The proof bounds the codimension needed
+to realize simultaneous order inequalities and compares the resulting
+contact loci for different cyclic inertia groups. The results extend
+to \(\Q\)-Gorenstein germs with small quotient models, including toric
+germs, when \(K_X+B\) is real Cartier. For normal local complete
+intersections we obtain the ascending chain condition for ideal products
+and an intrinsic discrepancy bound on each fixed Kawamata log terminal germ.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Shokurov's ascending chain condition for minimal log discrepancies is
+central to his approach to termination of flips
+\cite{Sho}. Even at a smooth point, the definition involves prime
+divisors on all birational models. Musta\c{t}\u{a} and Nakamura
+\cite[Conjecture~1.1]{MN} ask whether, on a fixed Kawamata log terminal
+germ and for a fixed finite set of exponents, one can bound the
+discrepancy of \emph{some} divisor computing the minimum. They prove
+this for surfaces and for monomial ideals on affine space, and deduce
+the fixed-germ ascending chain condition from the proposed bound
+\cite[Theorems~1.3--1.5]{MN}. For a family of quotient singularities
+there is a further difficulty. Bounded discrepancies can have
+unbounded denominators.
+
+\subsection{Conventions}
+
+We work with normal complex algebraic germs \((X,x)\) at closed
+points. A prime over \(X\) is a prime divisor \(E\) on a normal
+proper birational model \(f\colon X'\to X\), identified with its
+normalized valuation. Write \(c_X(E)\) for its center. Consider an
+effective real divisor \(B\) with \(K_X+B\) real Cartier and a product
+\(\mathfrak a=\prod_\ell\mathfrak a_\ell^{b_\ell}\) of nonzero
+coherent ideals with real exponents \(b_\ell>0\). We use
+\[
+\begin{aligned}
+ a(E)&=1+\ord_E(K_{X'}-f^*(K_X+B))
+ -\sum_\ell b_\ell\ord_E\mathfrak a_\ell,\\
+ m_x&=\mld_x(X,B,\mathfrak a)=\inf_{c_X(E)=x} a(E).
+\end{aligned}
+\]
+When \(K_X\) is \(\Q\)-Cartier, the ambient log discrepancy is
+\(A_X(E)=1+\ord_E(K_{X'}-f^*K_X)\). Thus \(A_X(E)\) is one more
+than the discrepancy \(k_E\) in \cite{MN}. We omit zero coefficients
+and ideals that are units at \(x\). The real-Cartier hypothesis is
+on the sum \(K_X+B\). It imposes no separate Cartier requirement on the
+prime components of \(B\).
+
+The pair with its ideal product is log canonical (lc) if all log discrepancies are
+nonnegative near \(x\), and Kawamata log terminal (klt) if they are
+positive. In the lc case a computing prime has center \(x\) and
+\(a(E)=m_x\), including when \(m_x=0\). In the non-lc case and
+dimension at least two, \(m_x=-\infty\). A negative witness is a
+prime with center \(x\) and \(a(E)<0\). We recall the resolution
+argument for these conventions in Section~\ref{sec:setup}.
+
+A set satisfies the descending chain condition (DCC) if it has no
+infinite strictly decreasing sequence. The ascending chain condition
+(ACC) reverses the inequality. Throughout, \(I\subset\R_{>0}\) is a
+DCC set and \(\N=\{0,1,\ldots\}\). A finite quotient germ is
+\'etale locally the quotient of a smooth germ by a finite group.
+This includes the trivial group.
+
+\subsection{Main results}
+
+\begin{theorem}\label{thm:main}
+Fix \(d\ge 2\) and \(I\) as above. Let \((X,x)\) vary over
+\(d\)-dimensional finite quotient germs. Allow all effective boundaries
+with coefficients in \(I\) and all ideal products with exponents in
+\(I\). Then the values \(m_x\) satisfy ACC. There are constants
+\(D=D(d,I)\) and \(N=N(d,I)\) with the following properties.
+\begin{enumerate}
+\item If the germ is lc, some computing prime \(E\) has \(A_X(E)\le D\).
+\item If the germ is non-lc, some negative witness \(E\) has \(A_X(E)\le D\).
+\item With \(B\) and the exponents fixed, \(m_x\) is unchanged if
+each \(\mathfrak a_\ell\) is replaced by an ideal
+\(\mathfrak b_\ell\) satisfying
+\[
+ \mathfrak a_\ell+\mm_x^N=\mathfrak b_\ell+\mm_x^N .
+\]
+This includes the value \(-\infty\).
+\end{enumerate}
+\end{theorem}
+
+Thus the \MN{} bound holds on every smooth complex germ of dimension
+\(d\ge2\). For quotients the bound is measured on \(X\) and is
+independent of both the group and its representation.
+Example~\ref{ex:lift} shows why one must distinguish a divisor on \(X\)
+from a lift to a smooth cover.
+
+Corollary~\ref{cor:small} extends the theorem to \(\Q\)-Gorenstein
+germs admitting a proper small birational morphism from a variety
+with quotient singularities. This covers \(\Q\)-Gorenstein toric
+germs, with no invariance assumption on the boundary or the ideals.
+Here \(K_X+B\) must be real Cartier, including in the toric case.
+Corollary~\ref{cor:lci} gives ACC and uniform ideal-adic constancy
+on normal local complete intersections for ideal products, including
+sums of effective Cartier divisors. On each fixed klt local complete
+intersection the intrinsic bound can depend on the germ.
+
+\subsection{Method of proof}
+
+At a smooth point with parameters \(y_j\), write \(y_j=tU_j(t)\).
+Let \(C(M)\) be the codimension, in the unrestricted series \(U_j\),
+of imposing orders at least \(M_\ell\) on the lists of equations for
+the boundary and ideals. In the lc case we obtain
+\[
+ m_x=d-\max_M\{b\cdot M-C(M)\}.
+\]
+The question is how much codimension is needed to attain this maximum.
+Theorem~\ref{thm:linear} answers a more general question for restricted
+series over a power series ring. It bounds the least cost of achieving
+\(b\cdot M-C(M)\ge A\), or the strict inequality, by a constant times
+\(1+A\). The linear dependence matters because fixing a common initial
+part of the series increases the target \(A\) in the induction.
+
+Sections~\ref{sec:dim}--\ref{sec:spec} address a difficulty with
+specialization. All components of largest dimension can escape to
+infinity even when a solution persists. We give a first-order
+condition selecting points on components of largest dimension. We
+then deform a selected point and the coefficients together. In
+Section~\ref{sec:linear} a semilinear description of the resulting
+codimensions completes the induction.
+
+The link between jets and discrepancies goes back to the work of Ein,
+Musta\c{t}\u{a} and Yasuda \cite{EMY}. In Section~\ref{sec:quot}
+we prove the two contact estimates needed for finite quotients, using
+fractional parameters determined by cyclic inertia.
+Section~\ref{sec:proof} first bounds the discrepancy and then compares
+different cyclic groups by a degeneration of the jet equations.
+Section~\ref{sec:more} treats small models and complete intersections.
+
+\section{Cylinders and their dimension}\label{sec:dim}
+
+Let \(k\) be algebraically closed of characteristic zero, \(O=k[[t]]\),
+\(K=k((t))\). Write \(v(0)=\infty\) and \(\ac(0)=0\). Otherwise \(v\) is the order
+and \(\ac\) the leading coefficient. Number coefficients starting at zero. A
+\emph{prefix of length \(j\)} is reduction modulo \(t^j\), with the empty prefix
+for \(j=0\). A cylinder of length \(N\ge1\) in \(O^h\) is the full inverse image of
+a constructible subset of \(\A^{hN}\) under reduction modulo \(t^N\). Its
+codimension is taken in that whole affine space, with infinity for the empty set.
+Length can always be increased. A point of a cylinder is \emph{on a largest
+component} if its jet belongs to a component of the Zariski closure of maximal
+dimension. This convention is unchanged on increasing the length.
+
+We use the three-sorted Denef--Pas language with the valued field, the residue
+field and the Presburger integer sort, with order and angular component. There is
+no section of the residue field and no named uniformizer. Polynomial coefficients
+in the valued field are allowed as parameters. Relative elimination of valued-field
+quantifiers \cite{Pas}, in the form of \cite[Theorem~2.1.1]{CL}, followed by
+algebraically closed field elimination, expresses a formula using orders of
+finitely many polynomials of the valued-field inputs and polynomial zero tests on
+their angular components. Separate zero values first. The integer and residue tests
+form a finite Boolean combination with no maps between their sorts.
+
+In a definable family of subsets of the residue line the cardinalities
+of the finite members are uniformly bounded. They are bounded by the sum
+of the degrees of the univariate test polynomials, since the truth value
+is constant off their finite set of roots after omitting zero polynomials.
+Thus infinitude is a first-order condition in each such family.
+
+We use cylinder families with the same interpretation on algebraically closed
+ground field extensions. At fixed length, if membership is invariant under changing
+the tail, substitute polynomial representatives of the jets after elimination. The
+order tests and angular components then use constructible conditions on their
+coefficients. Even for series parameters the coefficients of any one resulting
+polynomial in the jet entries lie in a finite-dimensional space of bounded-degree
+polynomials over \(k\). As one reads the series in increasing order, only finitely
+many coefficients enlarge the span. These suffice to decide its initial nonzero
+coefficient or identical vanishing. This also works after field extension.
+Invariance under changing a tail can itself be imposed by a first-order universal
+quantifier. Relative elimination also shows that
+\(k((t))\subset k'((t))\) is an elementary extension whenever \(k\subset k'\)
+are algebraically closed.
+
+\begin{lemma}\label{lem:dim}
+In a uniformly definable family of cylinders, emptiness and the graph of finite
+codimension are definable. The length may itself be an integer parameter.
+\end{lemma}
+
+\begin{proof}
+Emptiness is a quantified condition. Assume the cylinder is nonempty. In one
+variable let \(j<N\) be the first index for which some prefix of length \(j\) in
+the set admits infinitely many next coefficients. If none exists put \(j=N\). To
+test the condition at a given \(j<N\), ask whether there is a \(z_0\) in the set
+for which the residues \(\ac(z-z_0)\) with \(v(z-z_0)=j\) form an infinite set.
+These tests are definable. There are finitely many length-\(j\) prefixes by
+successive finiteness, so dimension is at most \(N-j\).
+
+For the reverse inequality suppose \(j<N\). Extend \(k\) to an algebraically closed field \(k'\) and
+choose such a prefix over \(k\) with a next coefficient \(u\) transcendental over
+\(k\). The image at this coefficient is infinite constructible. Include \(u\) in a
+transcendence basis of \(k'/k\), keep the other basis elements fixed and send
+\[
+ u\ \longmapsto\ u+\sum_{a=1}^{N-j-1}d_a t^a,\qquad d_a\in k'.
+\]
+This gives a coefficient-field embedding into \(k'[[t]]\) reducing to the identity.
+Extend over the separable algebraic part by the unique simple-root lifts with the
+original residues, first on finite subextensions. Extend continuously to series
+fixing \(t\). The resulting endomorphism is an automorphism by successive
+approximation since it is the identity on every associated graded piece. It fixes
+\(k((t))\), the residue sort and the value group. At coefficient \(j+a\) the new
+value is \(d_a\) plus a term determined by earlier choices. Thus all tails above
+this generic coefficient occur. The generic coefficient contributes one dimension
+and its tails contribute \(N-j-1\). Thus the codimension is \(j\). For \(j=N\) this
+follows directly from finiteness.
+
+For \(h>1\) project off the last coordinate. Let \(B_j\) be the locus
+of nonempty fibers of codimension \(j\). The one-variable case makes
+\(B_j\) definable. On base jets it is constructible by fiber dimension,
+and for the original cylinder \(S\) we have
+\[
+ \codim S=\min_{j:B_j\ne\varnothing}(\codim B_j+j).
+\]
+Induct on \(h\), starting with nonemptiness for zero variables. All minima are first-order.
+\end{proof}
+
+In particular, if a one-variable definable cylinder admits infinitely many constant
+terms, it is dense at its jet length. The argument applies with other series fixed
+as parameters.
+
+\section{Detecting a point on a largest component}\label{sec:detect}
+
+A solution can lie exclusively on smaller components. The next lemma
+singles out points on components of maximal dimension.
+
+\begin{lemma}\label{lem:point}
+For each family in Lemma~\ref{lem:dim} there is a uniform first-order
+predicate \(G\) on the cylinder. Every member satisfying \(G\) lies on
+a largest component. The generic jet of \emph{each} largest component,
+with independent higher coefficients, satisfies \(G\).
+\end{lemma}
+
+We take generic points over an algebraically closed subfield containing
+all coefficients of the parameter series and all residue parameters.
+The higher coefficients are algebraically independent over that field
+and the whole generic jet. We may always enlarge the ground field.
+The set defined by \(G\) need not be a cylinder.
+
+\subsection{Data in one fiber}\label{sec:data}
+
+We prove Lemma~\ref{lem:point} by induction on \(h\), with the zero-variable
+assertion immediate. Write the last variable \(z\) and the others \(y\). We explain
+how to refine a piece \(B_j\) of Section~\ref{sec:dim} by finite data, some of
+which are integers of variable size.
+
+Call a point of a nonempty fiber \emph{thick} if its length-\(j\) prefix admits
+infinitely many next coefficients in that fiber. For \(j=N\) call every point of
+the fiber thick. This is a formula by Section~\ref{sec:dim}.
+
+Apply relative elimination to the membership formula in \((y,z)\), keeping its
+external parameters. For fixed \(y\), the resulting tests use a fixed finite list
+of polynomials \(P(z)\) over \(K\). Record which are zero and the degrees and
+leading coefficient orders of the others. Form the monic square-free part \(Q\) of
+the product of the nonzero polynomials and \(z\). Record the branch of polynomial
+division used to compute it, including degrees, zero decisions and the orders of
+all nonzero denominators, and the order of its nonzero discriminant. This is a
+finite algorithm of bounded length, with rational expressions in the polynomial
+coefficients on each branch.
+
+Let \(e\) be the factorial of a degree bound for \(Q\). By Newton--Puiseux its
+roots are in \(k((t^{1/e}))\). For each distinct root \(r\) take the label
+\[
+ p_r=\frac1e\sum_{\zeta^e=1}r(\zeta t^{1/e})\in K .
+\]
+This is the integral-exponent part, possibly with poles. We call a label
+\emph{integral} if \(v(p_r)\ge0\). Labels are counted by roots even if several
+coincide.
+
+The whole calculation is first-order. For example, quantify a uniformizer \(\pi\)
+of value one and implement the extension by \(w^e=\pi\) in the basis
+\(1,w,\ldots,w^{e-1}\). Its normalized trace is projection onto the first
+coordinate. This totally ramified extension contains all the roots, independently
+of the choice of \(\pi\), since units have \(e\)-th roots. A bounded tuple lists
+all distinct roots, and we only use permutation-invariant data.
+
+Record the multiset of \(\min(v(p_r),0)\). The following data are taken at \(q=j\)
+and also at \(q=j-1\) if \(j>0\). For each nonzero \(P\) of degree \(b\), put
+\(H_P=v(\operatorname{lc} P)+bj+1\). Here \(\operatorname{lc}P\) denotes the
+leading coefficient. On integral labels record, for each \(0\le a\le b\), the
+multiset of
+\[
+ \min(v(P^{[a]}(p_r)),H_P),\qquad
+ P(p+Z)=\sum_a P^{[a]}(p)Z^a.
+\]
+The cap gives the value \(H_P\) for a zero Taylor coefficient. At a generic point of \(p_r+t^q O\) the
+order of \(P\) is
+\[
+ n_{P,q}=\min_a\{v(P^{[a]}(p_r))+aq\}\le H_P-1 .
+\]
+The bound follows from the term with \(a=b\) and \(q\le j\). Its angular component is the nonzero polynomial
+\[
+ A_{P,q}(U)=\sum_{a\text{ minimizing}}\ac(P^{[a]}(p_r))U^a
+\]
+evaluated at a generic residue \(U\). Substitute these polynomials in each residue
+zero test, using zero for identically zero \(P\), to obtain polynomials \(R_q(U)\).
+For each \(A_{P,q}\) and each \(R_q\) record the multiset of degrees across the
+integral labels, with degree \(-1\) for zero.
+
+For each integral label take the product of its nonzero \(A_{P,q}\) and \(R_q\).
+Record, for each \(q\), the sum over the labels of the numbers of \emph{distinct}
+roots of these products. Use the empty product one. All these data form a bounded
+list of integers and finite choices, decidable by formulas in the stated language.
+In particular \(aq\) uses a fixed multiplier and we have not used a symbol for
+\(t^q\).
+
+To see this last point explicitly, \(q\) enters the formulas only through integer
+comparisons. The residue polynomial at depth \(q\) uses the coefficient of a
+displacement of order \(q\), which is its angular component. For displacements of
+larger order the corresponding residue is zero. Degrees and the number of distinct
+roots are tested in the residue field with a bounded number of variables.
+
+\subsection{Why two depths suffice}\label{sec:depths}
+
+Every thick prefix is covered by one of the following alternatives.
+
+\begin{enumerate}
+\item An integral \(p_r\) agrees through order \(j-1\) with the prefix and the
+generic point of \(p_r+t^jO\) belongs to the fiber.
+\item For \(j>0\) an integral \(p_r\) agrees through order \(j-2\) with the prefix.
+The remaining coefficient is obtained by adding \(U_0 t^{j-1}\) to \(p_r\), where
+all \(A_{P,j-1}(U_0)\ne0\) for nonzero \(P\), and the order and residue tests at
+\(U_0\) give membership.
+\end{enumerate}
+
+Indeed, for \(j=0\) use the zero root. Otherwise choose a member \(z\) of the
+prefix. If some \(v(z-r)>j-1\), averaging conjugates preserves this strict
+inequality. This gives the first alternative, since infinitely many allowed next
+coefficients include a generic choice for the finitely many tests. At \(j=N\) the
+entire ball is already in the fiber.
+
+If all \(v(z-r)<j-1\), varying the coefficient at \(j-1\) arbitrarily preserves the
+orders and angular components of every polynomial by factorization. This
+contradicts the minimality of \(j\). In the remaining case a root attains \(j-1\)
+and none is closer. Its average gives the prefix up to that depth. Factorization
+shows that each \(P(z)\) has the generic order on this ball of depth \(j-1\), since
+no distance to a root exceeds that depth. Hence none of its leading polynomials
+vanishes at the actual displacement \(U_0\). This gives the second alternative.
+
+In either case the entire ball of depth \(j\) lies in the closure of the fiber at
+every longer length. In the first case all but finitely many next coefficients work
+with every tail. In the second all tails work. The second case is necessary, for
+example for a residue condition \(\ac(z)=1,\ v(z)=0\) using only the polynomial
+\(z\).
+
+\subsection{Lifting a prefix over a one-parameter family}\label{sec:lifting}
+
+Suppose a base point \(y\) is the special value of a family with entries in
+\(F[[u]][[t]]\), where \(F\) is algebraically closed, with the external parameters
+constant. Assume the generic and special base points belong to \(B_j\) with exactly
+the same data above, evaluated over algebraically closed fields. Then each thick
+prefix at the special point lifts to a prefix at the generic point whose
+depth-\(j\) ball lies in the closure of its fiber. The coefficients of the lifted
+prefix are regular in a finite root of \(u\).
+
+We may extend \(F\). A series with equal finite order generically and specially is
+a power of \(t\) times a unit of \(F[[u,t]]\), since all earlier coefficients
+vanish identically. Thus the branch forming \(Q\) gives Laurent series in \(t\)
+with coefficients regular in \(u\), specializing to the indicated \(Q\). Its
+discriminant is a power of \(t\) times a unit.
+
+Multiplying the roots by a sufficiently large common power of \(t\) gives a monic
+Weierstrass polynomial over \(F[[u,t]]\), with all nonleading coefficients
+divisible by \(t\) and discriminant still a power of \(t\) times a unit. By the
+Abhyankar--Jung theorem \cite[Theorem~1.3]{PR} its roots lie in
+\(F[[u^{1/m},t^{1/m}]]\) for some \(m\). Undoing the common power gives Laurent
+roots specializing bijectively, because the special discriminant is nonzero as a
+Laurent series. Taking the integral-exponent part in \(t\) commutes with this
+specialization, so the labels correspond with multiplicity. More explicitly, on the
+generic side the splitting field lies in a common Puiseux extension of
+\(\overline{F((u))}((t))\). Projection onto exponents in \(\Z\) agrees there with
+the normalized trace used in Section~\ref{sec:data}, independently of the common
+denominator.
+
+Orders under this specialization can only rise. The fixed multiset of capped label
+orders thus preserves each capped order, in particular integrality. The same
+argument for the Taylor coefficients fixes each capped order at each integral
+label. Terms which enter the displayed minima are strictly below the cap, so their
+leading coefficients specialize to the corresponding nonzero leading coefficients.
+Thus \(A_{P,q}\) and \(R_q\) specialize coefficientwise. Degrees can only drop, so
+the recorded degrees force equality for every polynomial and every label, including
+the zero cases.
+
+The roots of each nonzero product of fixed degree specialize after a further finite
+extension, since the leading coefficient is a unit. Distinct roots can coalesce,
+but the recorded sum forces no coalescence at any label. In particular the
+incidence of roots with the individual factors is preserved, by factoring each of
+constant degree.
+
+In the first alternative of Section~\ref{sec:depths}, the generic-residue truth
+values are therefore unchanged. In the second, a root \(U_0\) of the product lifts
+with precisely the same zero pattern, and a nonroot can be lifted by the constant
+\(U_0\). The integer tests use unchanged orders. This proves the lifting assertion,
+including residue equalities at isolated choices of the last coefficient.
+
+The degree and distinct-root conditions have different roles. In the residue
+variable \(U\), the polynomial \(uU-1\) loses a root when its degree drops. The
+pair \(U,U-u\) retains both degrees, but the common zero after specialization has
+no common lift. The discriminant order is needed earlier. For \(z^2=t^{2q}+u\),
+\(q>0\), the order jumps from zero to \(2q\). A generic root has coefficient
+\(\pm1/(2\sqrt{u})\) at \(t^{2q}\), which has a pole even after ramification in
+\(u\).
+
+\subsection{The predicate and its induction}\label{sec:predicate}
+
+For a candidate list of data and a length \(M\ge N\), let \(D\) consist of the base
+points for which \emph{every} continuation of the length-\(M\) jet belongs to
+\(B_j\) with those data. This is a definable cylinder of length \(M\). Define
+\(G(y,z)\) by membership, thickness and the existence of \(j,M\) and data with
+\(y\in D\) and
+\begin{equation}\label{eq:pred}
+ \codim B_j+j=\codim S,\qquad
+ \codim D=\codim B_j<\infty,\qquad
+ G_D(y),
+\end{equation}
+where \(S\) is the given cylinder and \(G_D\) is the predicate by induction in one
+fewer variable. Lemma~\ref{lem:dim} makes the equalities definable. There are only
+finitely many formulas for the data, with the listed integers as parameters. The
+condition \(y\in D\) forces the actual fiber index to be \(j\). For \(h=0\) use
+membership.
+
+\emph{Sufficiency.} By induction on the number of variables, \(G_D(y)\) allows us
+to take a component of \(\overline{D_M}\) of full dimension through the given base
+jet. Here a subscript on a cylinder denotes its image at the indicated length.
+Specialize a generic point of this component to the given jet over a complete
+discrete valuation ring (DVR) as in Section~\ref{sec:lifting}. Such a
+specialization is available after field extension. Resolve the component, take a
+point above the given point, and in completed regular parameters substitute \(u\)
+times algebraically independent constants. The initial nonzero homogeneous part of
+each nonzero series over the original field stays nonzero, so the generic point
+maps to the generic point. For a zero-dimensional component use the constant
+family. Append the original higher terms of \(y\). The generic jet lies in \(D_M\)
+by constructibility and the special jet lies there by assumption.
+
+Lift the length-\(j\) prefix by Section~\ref{sec:lifting}. Lift the remaining
+\(M-j\) coefficients of \(z\) by their given values plus \(u\) times fresh
+independent constants. Generically this point belongs to the fiber closure, hence
+to \(\overline{S_M}\), and specializes to the given jet. Its transcendence degree
+over the original ground field is at least
+\[
+ \dim D_M + M-j = hM-\codim S .
+\]
+Indeed the base is generic and the last \(M-j\) coefficients are independent even
+over the field used for the prefix. Thus the special point lies on a largest
+component. This proves the first assertion.
+
+\emph{Generic points.} Take a generic jet on a largest component, with independent
+higher coefficients. The projection formula of Section~\ref{sec:dim} forces \(j\)
+to attain the minimum, the base jet to be generic on a largest component of
+\(B_j\), and the last jet to have dimension \(N-j\) over the base. This follows
+also by adding the two transcendence degree upper bounds. It is thick, since the
+nonthick prefixes at \(j<N\) give only finitely many choices through coefficient
+\(j\).
+
+We claim that the data are constant on a sufficiently long jet
+neighborhood of this generic base series. The point requiring care is
+a vanishing test. The base coordinates
+have independent tails, so a polynomial in them over the field of the external
+series cannot vanish unless identically zero. This follows by substituting
+independent fresh coefficients at a common high order, or by expanding the highest
+total degree in those coefficients.
+
+Consequently zero decisions in forming the generic square-free part are polynomial
+identities after clearing denominators, and nonzero denominators, degrees and
+discriminant order persist on a long neighborhood. The distinct Laurent roots after
+\(t^{1/e}\) can be matched to arbitrary fixed precision there. Multiply them by a
+fixed power of \(t\) to make them integral and apply simple-root Hensel
+approximation at each original root, taking the perturbation order larger than
+twice the derivative order and increasing it for the desired precision. Distinct
+roots have disjoint sufficiently small balls. The traces are then close as well.
+
+The caps ensure that only finite precision is needed in the remaining Taylor,
+residue and degree data, even for a zero Taylor coefficient. Thus some \(M\) works
+in the definition of \(D\). Its integer data introduce no new field constants. The
+base jet extended to \(M\) is still generic of full dimension in \(B_j\), belongs
+to \(D\), and hence is generic on a largest component of \(D\). The remaining tails are independent over the longer jet, so the induction
+hypothesis gives \(G_D(y)\). Thus~\eqref{eq:pred} holds at the chosen generic point,
+completing the induction.\hfill\(\square\)
+
+\section{Specialization with a fixed parameter}\label{sec:spec}
+
+Fix \(r\) finite lists \(\mathcal F_{\ell}\) of polynomials in
+\(X=(X_1,\ldots,X_h)\). Fix the allowed monomials and let \(c\in O^a\) be the tuple
+of their coefficients, including any zeros. For \(M\in\N^r\), including zero
+entries, let
+\[
+ S(c,M)=\{X\in O^h:v(f(c,X))\ge M_{\ell}\ \text{for all } f\in\mathcal F_{\ell},\ 1\le \ell\le r\}.
+\]
+Write \(C_c(M)=\codim S(c,M)\) and take length \(N=1+\sum M_{\ell}\) when needed.
+No restriction on the constants of \(X\) is imposed. These are closed cylinders. By
+Lemma~\ref{lem:dim} and elimination there are finitely many polynomials
+\(D_\alpha(c)\) such that the graph of finite \(C_c\) is given, after finite
+residue choices, by Presburger conditions on \(M,C_c(M)\) and the finite orders
+\(v(D_\alpha(c))\), with zero diagnostics separately indicated. We call these
+\(D_\alpha\) the diagnostic polynomials. Their list is independent of \(M\).
+
+\begin{lemma}\label{lem:special}
+Let \(L_i\to\infty\) be positive integers. Given \(c_i,M_i\) with
+\(C_{c_i}(M_i)<\infty\), after passing to a subsequence and extending the ground
+field there are coefficient tuples \(c_i^0\) of the same format and a fixed
+\(\epsilon>0\) with
+\begin{equation}\label{eq:special}
+ \begin{split}
+ c_i^0 &\equiv c_i\pmod{t^{\lfloor\epsilon L_i\rfloor}},\\
+ C_{c_i^0}(M_i)&\le C_{c_i}(M_i),\\
+ D_\alpha(c_i^0)&=0\quad\text{or}\quad v(D_\alpha(c_i^0))=o(L_i)
+ \end{split}
+\end{equation}
+for each diagnostic, with fixed zero pattern. In the last line the list may be
+enlarged by any fixed finite list of polynomials in \(k[c]\), where
+\(k\) is the constant field.
+\end{lemma}
+
+\begin{proof}
+Place all data in one sufficiently large algebraically closed field of
+characteristic zero. For each \(i\) choose \(x_i\in S(c_i,M_i)\) generic on a
+largest component with independent tails over a field containing the coefficients
+of \(c_i\). Put \(\xi_i=(c_i,x_i)\). For every nonzero rational \(\mu\), replacing
+\(t\) by \(\mu t\) in both entries gives a generic point of a largest component of
+the new system. The jet change is diagonal invertible and the membership conditions
+are orders of polynomials with coefficient entries among the inputs. By
+Lemma~\ref{lem:point} the predicate \(G\) holds at all these transformed inputs.
+
+Apply relative elimination to \(G\) conjoined with \(C_c(M)=a'\) for the additional
+integer input \(a'=C_{c_i}(M_i)\). Join its finite polynomial tests in \(\xi\) to
+the \(D_\alpha\) and any additional constant-field polynomials,
+writing the resulting list as \(H_\nu\). Elimination itself gives polynomials
+over the prime field since all varying coefficients are inputs. No
+constant for \(t\) occurs.
+Pass to a subsequence with a fixed set of identically zero \(H_\nu(\xi_i)\).
+
+We use resolution of singularities and principalization in characteristic zero
+\cite{Hir,Kol} on the common zero locus of the identically zero tests. Choose an
+irreducible subvariety of this locus of least dimension containing the
+generic images of infinitely many of the arcs. Each remaining test is
+nonzero on it. Take a log resolution of the subvariety and the
+divisors of the remaining tests. The complement of the isomorphism
+locus is proper, so it contains only finitely many of the chosen
+generic images by minimality. Discard these indices. All varieties
+here are of finite type over the common algebraically closed field.
+
+Properness lifts the arcs. On a fixed \'etale coordinate neighborhood of their
+special points and a fixed stratum, after subselection, write
+\begin{equation}\label{eq:monomial}
+ H_\nu = U_\nu \prod_{a=1}^m z_a^{B_{\nu a}},\qquad
+ z_a(\xi_i)=t^{n_{ia}}u_{ia}(t).
+\end{equation}
+Here the notation for \(z_a\) uses the lift, \(U_\nu,u_{ia}\) are units,
+\(n_{ia}>0\), and we use only components of the divisor of the product of nonzero
+tests passing through the special point. A finite open cover suffices by simple
+normal crossings. Leave extra \'etale coordinates unchanged. Vanishing tests
+discarded before~\eqref{eq:monomial} remain identically zero.
+
+Write \(h_i=Bn_i\). In every residue polynomial test of the two conjuncts, after
+substituting zero for the vanishing entries, stabilize on a subsequence the truth
+of
+\begin{equation}\label{eq:ties}
+ (b-b')\cdot h_i=0
+\end{equation}
+for every two monomials with exponent vectors \(b,b'\). Also pass to limits for
+\(n_{ia}/L_i\) in \([0,\infty]\). Let \(J\) be the indices with strictly positive
+limit, including infinity.
+
+There is a nonnegative integer vector \(k\) with support \emph{exactly} \(J\)
+satisfying \((b-b')Bk=0\) for every equality stabilized as true. Indeed the
+nonnegative solutions of those homogeneous equations form a rational polyhedral
+cone containing all \(n_i\). Write \(n_i\) as a nonnegative combination of a fixed
+finite collection of integral rays. The coefficient of any ray positive somewhere
+outside \(J\) is \(o(L_i)\). The other rays must together cover \(J\). Sum them,
+using zero if \(J\) is empty.
+
+In the coordinate arcs replace \(t^{n_{ia}}u_{ia}(t)\) by
+\(\lambda^{k_a}t^{n_{ia}}u_{ia}(t)\). Invert the \'etale coordinates formally at
+the original special point and map back to obtain
+\(\xi_i(\lambda)=(c_i(\lambda),x_i(\lambda))\). Every fixed jet is polynomial in
+\(\lambda\), since the changed coordinates have zero constant term and the inverse
+power series is evaluated in the maximal ideal of the point. At \(\lambda=1\) we
+recover \(\xi_i\). At \(\lambda=0\) the coordinates indexed by \(J\) vanish. With
+\(c_i^0=c_i(0)\), the first and last conclusions of~\eqref{eq:special} follow
+from~\eqref{eq:monomial} and formal inversion. Indeed the changed coordinates have
+orders at least \(\epsilon L_i\) for some fixed \(\epsilon>0\), and every surviving
+test uses only orders \(o(L_i)\).
+
+We check dimension before taking the special fiber. For nonzero \(\lambda\) the
+resolved coordinates have the same constant terms as before. In particular
+each unit \(U_\nu\) in~\eqref{eq:monomial} has unchanged residue. The
+orders of the nonzero tests remain \(h_i\), and their angular components acquire
+the factors \(\lambda^{(Bk)_\nu}\). Make the further substitution \(t\mapsto\mu
+t\). Each monomial of a residue test acquires the power \(\mu^{b\cdot h_i}\). Terms
+of equal power acquire the same power of \(\lambda\) by~\eqref{eq:ties}. Thus
+vanishing identically as a polynomial in \(\mu\) is the same before and after the
+change by \(\lambda\). This grouping of equal powers is necessary. For
+orders \((n,2n+r,r)\) the monomials \(z_2\) and \(z_1^2z_3\) can cancel.
+Weights \((1,2,0)\) preserve this cancellation, whereas \((1,1,0)\)
+generically destroy it.
+
+For each fixed \(\lambda\ne0\) and all but finitely many rational \(\mu\ne0\) the
+finitely many zero patterns agree and so do the integer tests. Both conjuncts hold
+for the reparametrized deformed input. Undoing the invertible change of jets shows
+that \(x_i(\lambda)\) is on a largest component for \(c_i(\lambda)\) and that its
+codimension is \(a'\). The same reasoning works for a transcendental nonzero
+\(\lambda\).
+
+At length \(N_i=1+\sum_{\ell} M_{i\ell}\) the incidence over the affine
+\(\lambda\)-line is closed. A largest component of its geometric generic fiber
+through the indicated section has dimension \(hN_i-C_{c_i}(M_i)\). Contract the
+generic point of that component to the incidence over the ground field and take its
+closure. The resulting irreducible variety dominates the line and contains the
+generic point of the section, hence its entire image. Its dimension is one more
+than that fiber dimension, and the section gives a point in its fiber over zero. By
+the principal ideal theorem, cutting by \(\lambda=0\) there drops dimension by at
+most one. The resulting jets lie in \(S(c_i^0,M_i)\). This
+proves~\eqref{eq:special}.
+\end{proof}
+
+\begin{example}[Loss of dimension without a selected point]\label{ex:escape}
+Let \(n,k\ge1\), and require both entries of
+\[
+ t^n(\lambda X-1)(Y,Z)
+\]
+to have order at least \(n+k\). The zero triple is a section, and the coefficients
+of the systems agree modulo \(t^n\). For \(\lambda\ne0\) the stratum
+\(j=\min\{k,v(\lambda X-1)\}\) costs \(j\) in \(X\) and \(k-j\) in each of \(Y,Z\).
+Its total codimension \(2k-j\) is least only at \(j=k\). Every largest component
+thus satisfies \(\lambda X_0=1\), where \(X_0\) denotes the constant term. Its
+closure misses the fiber at zero. At \(\lambda=0\) the codimension is \(2k\)
+instead of \(k\). This explains the use of the joint tuple \((c_i,x_i)\) in
+Lemma~\ref{lem:special}.
+\end{example}
+
+\section{A linear bound for simultaneous contacts}\label{sec:linear}
+
+A \emph{restricted series} in \(X\) over \(O\) means a polynomial modulo every
+\(t^n\), compatibly in \(n\), with no bound on the degrees as \(n\) varies.
+Evaluation at arbitrary \(X\in O^h\) is defined. Take any finite lists of such
+series, subject to the same order tests as in Section~\ref{sec:spec}. Call their
+codimension \(C(M)\) the \emph{cost} and define the \emph{gain}
+\[
+ g(M)=\sum_{\ell} b_{\ell}M_{\ell}-C(M)
+\]
+on nonempty cylinders. The gain at zero is zero.
+
+\begin{theorem}\label{thm:linear}
+Fix \(h\), a bound on the number of lists, and a positive DCC set \(I\) containing
+the \(b_{\ell}\). There is a constant \(K\) depending only on these data with the
+following property. Let \(A\ge0\) be real. Use either the test \(g(M)\ge A\) or the
+test \(g(M)>A\). If a threshold vector of finite cost satisfies the test, then
+there exists such a vector with
+\begin{equation}\label{eq:cost}
+ C(M)\le K(1+A).
+\end{equation}
+The bound requires no restriction on the number of generators in each list or on
+their degrees modulo powers of \(t\). The constant works over all algebraically closed fields of
+characteristic zero.
+\end{theorem}
+
+\noindent\emph{Proof of Theorem~\ref{thm:linear}.} Write \(\triangleright\) for the
+chosen comparison. If \(h=0\), every finite cost is zero. If there are no lists,
+the only gain is zero at cost zero. We may therefore suppose \(I\ne\varnothing\)
+and argue by induction on \(h>0\). If the conclusion fails, choose a sequence of
+least successful costs \(e_i\) with \(e_i/(1+A_i)\to\infty\). Fix the comparison
+and the number \(r\) of lists along a subsequence. Choose among tests of least cost one with least sum of
+thresholds, denoted by \(M_i\). With \(b_{\min}=\min I>0\),
+\begin{equation}\label{eq:threshold}
+ M_{i\ell}\le 1+(A_i+e_i)/b_{\min}.
+\end{equation}
+Indeed decreasing a positive entry by one weakens the conditions and must fail the
+gain test, by the two minimalities. Its new cost is at most \(e_i\), so
+\(b_{i\ell}(M_{i\ell}-1)\le A_i+e_i\). Every sequence in a totally ordered DCC set
+has a nondecreasing subsequence, by the monotone subsequence theorem. Passing
+successively to subsequences, take the exponents componentwise nondecreasing. They
+need no upper bound.
+
+\subsection{The first free coefficient}\label{sec:freeze}
+
+Temporarily omit \(i\). At length \(N=1+\sum M_{\ell}\) choose a largest
+irreducible component of the contact locus. It has free coefficients at the last
+level. Let \(L\) be the first order at which a coordinate coefficient is
+nonconstant on the component. All earlier coefficients are fixed in a polynomial
+prefix \(P\) of degree below \(L\), with \(P=0\) for \(L=0\). Substitute
+\[
+ X=P(t)+t^L W.
+\]
+The slice with prefix \(P\) has codimension \(hL\) and contains the chosen
+component. Its intersection with the contact locus has dimension exactly \(hN-e\),
+since no component is larger. In this slice the coordinates are the
+length-\((N-L)\) jets of \(W\). The cost in \(W\) is therefore
+\(h(N-L)-(hN-e)=e-hL\). A largest component in this slice projects to infinitely
+many constant coefficients in some coordinate, say \(W_1\).
+
+After a field extension, fix \(W_1\) at a series with algebraically
+independent coefficients over the data, including the prefix \(P\).
+This substitution still gives restricted series since it commutes
+with reduction modulo each power of \(t\). The codimension of the remaining fiber at \(M\) is exactly \(e-hL\). To check
+this, partition the \(W_1\)-line of series by fiber codimension at a common finite
+length. These sets are definable cylinders. At the fixed threshold one can
+replace every restricted series by its polynomial reduction modulo
+\(t^{1+\sum M_{\ell}}\) and use Lemma~\ref{lem:dim} on the fibers. The piece containing the generic projection
+of the indicated component has infinitely many constant terms. It is dense by
+Lemma~\ref{lem:dim}.
+
+At a common length \(n\) in \(W\), the component has dimension \(hn-(e-hL)\) and
+its projection has dimension at most \(n\). The fiber dimension over the generic
+projection is therefore at least \((h-1)n-(e-hL)\). Thus the fiber codimension on
+this piece is at most \(e-hL\), and cannot be smaller since the piece is dense and
+the total codimension is \(e-hL\). A generic series belongs to this dense
+constructible piece. This proves the assertion.
+
+For every other threshold \(M'\) having finite cost \(e'\) in the frozen system,
+the original cost is at most \(hL+e'\) by the generic fiber dimension theorem. The
+one fixed series is generic at every finite length. In fact, inside the prefix
+slice use length at least \(L+1+\sum M'_{\ell}\) in the original variables. The
+cost of this slice is exactly \(hL\) and the projection of the contact set in it to
+\(W_1\) contains the generic point. Hence
+\[
+ b\cdot M'-e'\ \triangleright\ A+hL
+ \quad\Longrightarrow\quad
+ b\cdot M'-C(M')\ \triangleright\ A .
+\]
+At \(M\) the frozen gain is exactly the original gain plus \(hL\). If a successful
+frozen test for \(A+hL\) had cost below \(e-hL\), the original test would succeed
+at cost below \(e\). Hence \(e-hL\) is precisely the least successful cost for the
+remaining \(h-1\) variables at this new target. By induction
+\begin{equation}\label{eq:induct}
+ e\le hL+K_{h-1}(1+A+hL).
+\end{equation}
+Restore the index \(i\) and divide~\eqref{eq:induct} by \(e_i\). Since \((1+A_i)/e_i\to0\), the ratios
+\(L_i/e_i\) are bounded below by a positive constant for large \(i\). Thus
+\(L_i\to\infty\), \(A_i=o(L_i)\), \(e_i=O(L_i)\), and by~\eqref{eq:threshold} also
+\(M_{i\ell}=O(L_i)\).
+
+\subsection{Reduction to a fixed polynomial format}\label{sec:format}
+
+Translate by \(P_i\), writing \(Z=X-P_i\) without dividing by \(t^{L_i}\). Add the
+powers \(Z_a^D\), \(1\le a\le h\), to every list for one fixed \(D\) large enough
+that \(DL_i\ge \max M_{i\ell}\). At the chosen threshold the component used above
+still satisfies all tests. Thus the new cost is \(e_i\). At any threshold the new
+conditions imply the original translated conditions.
+
+Reduce the translated generators modulo the powers. This leaves polynomials of
+degree below \(D\) in each variable. For each list separately, work in the free
+\(O\)-module of rank \(D^h\) on these monomials. The span of the remainders has at
+most \(D^h\) generators, as \(O\) is a DVR. Use these and the powers, padding by
+zero. This preserves every contact test for the enlarged lists, since discarded
+terms are multiples of the powers with restricted coefficients. We have a fixed
+polynomial format with coefficient vector \(c_i\). Hence
+\begin{equation}\label{eq:compare}
+ C_{c_i}(M_i)=e_i,\qquad C_{\mathrm{orig}}(M)\le C_{c_i}(M)
+ \quad\text{for all } M.
+\end{equation}
+
+\subsection{Returning to small thresholds}\label{sec:periods}
+
+Apply Lemma~\ref{lem:special} at scale \(L_i\). For the specialized systems
+\(c_i^0\) pass to a fixed zero pattern and fixed answers to all residue tests for
+the graph of codimension. Let \(n_i\) be the vector of the remaining finite
+diagnostic orders, of size \(o(L_i)\). Then a \emph{single} Presburger set in
+nonnegative integer coordinates \((n,M,a)\) has fiber at \(n_i\) equal to the graph
+of finite \(C_{c_i^0}(M)\). At \(M_i\) the gain for \(c_i^0\) still satisfies the
+test with the original exponents by~\eqref{eq:special} and~\eqref{eq:compare}.
+
+By semilinearity \cite{GS}, this set is a finite union of sets of the form
+\[
+ v_0+\N v_1+\cdots+\N v_s,\qquad v_j\in\N^{u+r+1},
+\]
+where \(u\) denotes the number of finite diagnostic orders. Fix a piece containing
+the successful point along a subsequence. In its representation keep the base and
+all summands with nonzero \(n\)-part. There are at most \(\|n_i\|_1\) such
+summands. Since the finitely many periods are fixed, the resulting point
+\((n_i,M'_i,a'_i)\) has size \(o(L_i)\). Its first coordinates are
+unchanged, so it still lies in the required fiber of the graph. The remaining periods \(p=(0,p_M,p_a)\) change the gain by
+\[
+ b_i\cdot p_M-p_a .
+\]
+For each such period this sequence is nondecreasing because \(p_M\)
+is componentwise nonnegative. If all are nonpositive,
+deletion preserves success. If one is positive somewhere on the subsequence, it is
+bounded below by a fixed positive number \(\delta\) thereafter. Starting at the
+reduced point, at most \(1+\lfloor(A_i+a'_i)/\delta\rfloor\) copies then suffice
+even for strict success, because the starting gain is at least \(-a'_i\). The
+number of added copies is \(o(L_i)\).
+
+We have obtained a successful test for \(c_i^0\) with cost and all thresholds
+\(o(L_i)\). By the congruence in~\eqref{eq:special} this test has exactly the same
+cost for the actual enlarged system. By~\eqref{eq:compare} it succeeds for the
+original one at cost \(o(L_i)\), contradicting \(e_i\ge hL_i\). This
+proves~\eqref{eq:cost}.\hfill\(\square\)
+
+\begin{example}[Dependence on the coefficient set]\label{ex:dcc}
+For the single generator \(X^2\) the cost of \(M\) is \(\lceil M/2\rceil\). Take
+\(b_q=1/2+1/(2q)\), \(q\ge1\). At cost \(m\ge1\), the gain is \(m/q\) for \(M=2m\)
+and \(m/q-b_q\) for \(M=2m-1\). The first cost reaching one is \(q\), while the
+first cost exceeding one is \(q+1\). The strictly decreasing sequence of exponents
+makes a uniform bound impossible even at this fixed target.
+\end{example}
+
+\section{Quotient contacts and discrepancy}\label{sec:quot}
+
+\subsection{Local setup}\label{sec:setup}
+
+First consider \(\pi\colon Y=\A^d\to X=Y/G\), with \(G\) a finite linear group
+acting freely in codimension one, and put \(x=\pi(0)\). Section~\ref{sec:changes}
+explains the passage to local presentations. Quotients are locally \(\Q\)-factorial
+here, by taking the norm of an equation for a pulled-back divisor on the smooth
+cover. For a prime \(E\) over \(X\) and a prime \(F\) above it, write \(r\) for the
+ramification index. Then
+\begin{equation}\label{eq:ram}
+ A_Y(F)=r A_X(E),\qquad
+ a_Y(F)=r a(E).
+\end{equation}
+Here \(a_Y\) uses the pulled-back boundary and ideals. Indeed there is no
+divisorial branch term on \(Y\), and the different of the extension at the
+valuation has order \(r-1\) by tame ramification. Equivalently pull back a rational
+pluricanonical form on both models. A divisorial valuation upstairs restricts to a
+positive integer multiple of a divisorial valuation downstairs by finite extension
+of value groups and residue fields. Thus log canonicity is equivalent on the two
+sides. For a divisor or an ideal the order of its pullback at \(F\) is \(r\) times
+its order at \(E\).
+
+We recall the resolution argument, also for a normal pair with \(K_X+B\) real
+Cartier. Take a log resolution \(f\colon W\to X\) principalizing the point ideal
+and all the ideal factors, and include the components of the divisor of \(\mm_x\OO_W\) in
+the normal crossings divisor. Denote its components together with the exceptional
+and boundary components and those in the ideal divisors by \(D_\nu\). For any prime
+\(P\) over \(x\), put \(n_\nu=\ord_P D_\nu\). Then
+\[
+ a(P)=A_W(P)+\sum_\nu (a(D_\nu)-1)n_\nu
+ \ \ge\ \sum_\nu a(D_\nu)n_\nu .
+\]
+Indeed, differentiating the local normal crossings coordinates loses at most one
+order in their exterior product, since only one factor can contribute a uniformizer
+differential. At least one \(n_\nu>0\) belongs to a component over \(x\), by
+principalization of \(\mm_x\). In the lc case a component over \(x\) with least
+discrepancy thus computes \(m_x\).
+
+In the non-lc case some component of negative discrepancy meets the fiber, after
+shrinking around \(x\). If it does not map to \(x\), take the generic point of its
+intersection with a component over \(x\) and use primitive monomial weights
+\(m,1\), with \(m\) on the negative component. If it maps to \(x\), use a second
+transverse local parameter at a general point of that component, which is possible
+since \(d\ge2\). In each case the discrepancy is \(m\) times the negative
+discrepancy plus a constant. The corresponding divisors have center \(x\) and
+discrepancies tending to \(-\infty\).
+
+On the quotient use one list per prime boundary component through the point and one
+per nonunit ideal, with weights denoted jointly by \(b_{\ell}\). On \(Y\) use a
+single local equation for the pullback of each boundary prime and invariant
+generators for each pulled-back ideal. The ordinary blowup on \(Y\) yields, for an
+lc pair,
+\begin{equation}\label{eq:lists}
+ \sum_{\ell} b_{\ell}\,\ord_0(\text{list }\ell)\le d.
+\end{equation}
+Here the list order is the minimum of its generator orders. In the non-lc case
+if~\eqref{eq:lists} fails the blowup itself restricts to a negative prime with
+ambient log discrepancy at most \(d\). Thus in the remaining argument the number of
+lists is bounded by \(d/\min I\). The empty product is allowed, and a bound
+involving \(\min I\) is needed only when a list occurs.
+
+\subsection{From a sector to a prime}\label{sec:sector}
+
+Fix a cyclic subgroup of \(G\) with a chosen generator \(g\), and linear
+eigenparameters \(y_1,\ldots,y_d\). Choose \emph{any} rational \(a_j>0\) such that
+\((\exp(2\pi\mathrm i a_j))_j\) is the character vector of a power of \(g\) on
+these functions. We call the corresponding substitution below a \emph{sector}. The
+acting element may be the identity. Each pulled-back boundary equation can be
+chosen to be an eigenfunction for \(g\). Project an equation onto the character of
+its class in the stable principal ideal modulo its product with the maximal ideal.
+The projection still generates it by Nakayama. All functions in a given list
+\(\ell\) then have the same character, trivial for an ideal list.
+
+Substitute \(y_j=t^{a_j}U_j(t)\) with \(U_j\in O\) arbitrary. A common root of
+\(t\) is understood. For every monomial \(y^\beta\) with nonzero coefficient the
+character is \(\exp(2\pi\mathrm i\,\beta\cdot a)\). Thus the monomial weights
+within a list have a common fractional part \(\gamma_{\ell}\in[0,1)\). Factoring
+out \(t^{\gamma_{\ell}}\) leaves restricted series as in Section~\ref{sec:linear},
+since \(a_j>0\). For rational thresholds \(L_{\ell}\ge0\) denote by \(c(a,L)\) the
+codimension of the simultaneous tests of orders at least \(L_{\ell}\) before
+factoring. Write \(L_{\ell}(E)\) for the order of the corresponding boundary prime
+or ideal at \(E\).
+
+\newpage
+\begin{proposition}\label{prop:sector}
+If \(c=c(a,L)<\infty\), there exist a prime \(P\) centered at \(x\) and an integer \(q\ge1\) with
+\begin{equation}\label{eq:sector}
+ q A_X(P)\le\sum_j a_j+c,\qquad q L_{\ell}(P)\ge L_{\ell}\quad(\text{all }\ell).
+\end{equation}
+In particular for lc pairs
+\begin{equation}\label{eq:lower}
+ m_x\le\sum_j a_j+c(a,L)-\sum_{\ell} b_{\ell} L_{\ell}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose a generic jet of a largest component and append independent tails over
+\(\C\), using an algebraically closed coefficient field extension \(k\). The
+fractional arc descends to an ordinary arc on \(X\), since rotation of the common
+root of \(t\) acts by the specified group element. Its generic point maps to the
+generic point of \(X\) by independence of the tails. For instance a nonzero
+polynomial in the coordinates remains nonzero on substituting fresh independent
+coefficients at a high order. For local power series one can use the same argument
+by Taylor expansion in those independent entries, since translation of the formal
+variables by a vector of positive order is invertible in the completed ring.
+
+Extend derivations of \(k/\C\) coefficientwise, fixing \(t\) and its chosen root.
+At length \(N\) beyond the conditions the variations of \(U\) span dimension
+\(dN-c\) over \(k\) by generic smoothness of the reduced component, or by the
+transcendence degree of its generic jet. Take the tail coefficients as part of a
+transcendence basis over the field of the jet. Differentiating with respect to the
+first free coefficients gives the vectors \(t^N e_j\) for the standard basis
+\(e_j\). Thus the \(k[[t]]\)-module generated by all variation vectors contains
+\(t^N k[[t]]^d\) and has colength at most \(c\).
+
+Diagonalization over the DVR gives \(d\) derivations whose determinant on \(U\) has
+order at most \(c\), since colength is the least order of a maximal minor of
+generators. On the \(y_j\) their determinant has order at most \(\sum a_j+c\).
+
+Lift the descended arc to a proper log resolution principalizing the point and the
+lists. Let \(D_\nu\) be the relevant simple normal crossings components through its
+center, with local equation orders \(n_\nu>0\). An invariant tensor power of
+\(dy_1\wedge\cdots\wedge dy_d\), for instance the \(|G|\)-th, descends to a local
+generator of that reflexive pluricanonical power by absence of codimension-one
+branching. More precisely it is a generator on the free locus, and both the form
+and its inverse extend as sections of the reflexive powers across codimension two.
+
+Evaluate it on the derivations just chosen in resolution coordinates and divide the
+order by the tensor exponent. Derivations of the local equations have orders at
+least \(n_\nu\), since \(t\) is fixed. The other regular coordinates have
+derivatives of nonnegative order. The order of the pulled-back tensor in a
+resolution frame, divided by the tensor exponent, is
+\(\sum_\nu(A_X(D_\nu)-1)n_\nu\). The chain rule gives
+\[
+ \sum a_j+c\ \ge\
+ \sum_\nu (A_X(D_\nu)-1)n_\nu+\sum_\nu n_\nu
+ =\sum_\nu A_X(D_\nu)n_\nu .
+\]
+The list orders are \(\sum_\nu n_\nu L_{\ell}(D_\nu)\ge L_{\ell}\), using Cartier
+multiples for divisors. At least one component is over the point. At the generic
+point of the corresponding intersection stratum take the monomial valuation with
+weights \(n_\nu/q\), \(q=\gcd_\nu n_\nu\). It is a prime by the primitive toric ray
+construction, with ambient discrepancy and orders given by these same sums divided
+by \(q\) (the logarithmic volume form gives the weight-sum formula). Its center on
+\(X\) is \(x\). This proves~\eqref{eq:sector}. Subtracting the weighted list orders
+yields
+\[
+ q a(P)\le \sum_j a_j+c-\sum_{\ell} b_{\ell} L_{\ell}.
+\]
+For an lc pair \(q a(P)\ge a(P)\ge m_x\), giving~\eqref{eq:lower}.
+\end{proof}
+
+\subsection{From a prime to a sector}\label{sec:upper}
+
+Take a prime \(E\) over the closed point and a lift \(F\). The inertia of \(F\) is cyclic
+of order \(r\), acting faithfully on the conormal line. Choose the generator acting
+there by \(\zeta_r=\exp(2\pi\mathrm i/r)\). Use its eigenparameters on \(Y\). Since
+inertia fixes the residue field, the character of any eigenfunction is \(\zeta_r\)
+to the power of its \(F\)-order. Set
+\[
+ w_j=\ord_F(y_j)/r,\qquad
+ a_j\in(0,1],\quad w_j-a_j\in\N,\qquad L_{\ell}=L_{\ell}(E).
+\]
+Then \(L_{\ell}-\gamma_{\ell}\in\N\), since the \(F\)-order of an eigenfunction
+agrees modulo \(r\) with its character exponent, and pullback multiplies the order
+by \(r\). In particular the trivial character of a coordinate gives representative
+\(1\).
+
+\begin{proposition}\label{prop:prime}
+For the sector determined by \(F\) and the thresholds \(L_{\ell}(E)\) one has
+\begin{equation}\label{eq:upper}
+ c(a,L)\le A_X(E)-\sum_j a_j.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Work on the normalization in the cover field of a model carrying \(E\). Near a
+general closed point of \(F\) this model and \(F\) are smooth. Inertia fixes \(F\)
+pointwise. Take coordinates \(s,z_2,\ldots,z_d\) there with \(s\) an eigen-equation
+for \(F\) of character \(\zeta_r\) and \(z_j\) invariant, by projecting a
+uniformizer and averaging parameters on \(F\). Avoid the other components of the
+coordinate divisors, the lists and the Jacobian. Put \(T^r=t\), \(s=T V(t)\) with
+\(V(0)\ne0\), and vary the \(z_j(t)\) including their constant terms near the
+chosen point. Equivariance gives ordinary series
+\[
+ U_j(t)=T^{-ra_j}y_j(s,z)
+\]
+because the powers of \(s\) have the prescribed congruence and are at least
+\(\ord_F y_j\). The pullback of every generator in list \(\ell\) is divisible by
+\(s^{rL_{\ell}(E)}\), so these series satisfy the required contacts. This
+calculation may use local analytic parameter neighborhoods for the rank computation
+on complex jets.
+
+The differential in the series inputs \((V,z)\) is given by the matrix
+\[
+ \operatorname{diag}(T^{-ra_j})\,
+ \frac{\partial(y_1,\ldots,y_d)}{\partial(s,z_2,\ldots,z_d)}
+ \operatorname{diag}(T,1,\ldots,1),
+\]
+whose entries belong to the ordinary power series ring in \(t\) by the same
+congruences. Set \(V=1\) and take the \(z_j\) to be general constants. The middle
+Jacobian has \(s\)-order \(A_Y(F)-1\) by the relative canonical
+divisor formula on the smooth locus. Hence the determinant has \(T\)-order
+\[
+ 1+(A_Y(F)-1)-r\sum a_j
+ =r A_X(E)-r\sum a_j.
+\]
+The initial \(1\) comes from the derivative of \(s=TV\). On sufficiently long jets
+the differential loses rank exactly \(A_X(E)-\sum a_j\) by diagonalization over the
+DVR. Indeed an invariant factor \(t^m\) has a kernel of dimension \(m\) modulo
+\(t^N\) for \(N\ge m\). The analytic image of the jet map lies in the closed
+algebraic contact locus. Its dimension is at least the differential rank,
+by projecting to a nonsingular minor and using the analytic inverse
+function theorem. This proves~\eqref{eq:upper}. In particular this difference is
+a nonnegative integer. The terms \(w_j-a_j\) are included in the jet codimension
+calculation, without prescribing the first nonzero coefficient of any \(U_j\).
+\end{proof}
+
+\subsection{Local changes of presentation}\label{sec:changes}
+
+For a finite group acting on a smooth germ at a fixed point, replace the group by
+its faithful image. Use the tangent representation and equivariant \'etale
+parameters, obtained by averaging lifts of the cotangent space. If necessary first
+divide out the normal subgroup generated by pseudoreflections. The intermediate
+germ is smooth by the Chevalley--Shephard--Todd theorem \cite{Ch,ST}, and the
+residual action has no divisorial inertia, since every divisorial inertia in the
+initial smooth linear presentation is generated by pseudoreflections.
+
+At a point in a larger orbit one uses its stabilizer. The calculations above then
+use the eigenparameters in the completion of the smooth germ. The volume form may
+be chosen using the equivariant coordinates, and the generic points, rank
+calculations and valuations are on the original algebraic models. Pullbacks of
+divisors there are principal locally on the smooth cover.
+
+A resolution principalizing the point pulls back to an \'etale neighborhood of
+\(x\). Components over the point have the same orders and discrepancies over a
+chosen closed lift, since the closed residue field is unchanged. Conversely a prime
+over the lift restricts to a prime valuation with index one, by base changing a
+proper model carrying its divisorial restriction and using \'etaleness there. This
+also follows by lifting the valuation ring to the base change, whose morphism to
+the model is \'etale at the lifted center. Thus both the minimum and bounds for
+individual witnesses pass through the presentation. \(\Q\)-Cartierness of the
+needed multiples descends by faithful flatness. This treats quotient singularities
+in the usual \'etale local sense.
+
+\begin{example}[Discrepancy on the cover]\label{ex:lift}
+For a prime \(r\), consider \(X_r=\A^4/\frac1r(1,-1,1,-1)\) with empty boundary and
+product. The action is free off zero and has determinant one, so \(X_r\) is
+Gorenstein. In the identity sector the positive representatives sum to four. Each
+other sector has representatives \((a,r-a,a,r-a)/r\) for some \(1\le a<r\), of sum
+two. By~\eqref{eq:upper} every prime over the closed point has ambient log
+discrepancy at least two. Conversely~\eqref{eq:sector} in any nonidentity sector,
+with cost zero, gives one of discrepancy at most two. Hence \(m_x=2\), and the
+singularity is isolated and terminal.
+
+A computing prime cannot have trivial inertia by~\eqref{eq:upper}. Its inertia has
+order \(r\) since \(r\) is prime. By~\eqref{eq:ram} \emph{every} lift of
+\emph{every} computing prime has log discrepancy \(2r\) on the smooth cover. Thus
+even canonical index one does not bound the discrepancy of such a lift.
+\end{example}
+
+\section{Bounded computation and the ascending chain condition}\label{sec:proof}
+
+\subsection{Proof of the bounds in Theorem A}\label{sec:bounded}
+
+We now prove Theorem~\ref{thm:main}. For an lc pair choose a computing prime \(E\)
+and use the sector of Section~\ref{sec:upper}. Let \(C\) be the cost for the
+factored lists, \(g(M)=b\cdot M-C(M)\), and put
+\[
+ R=\sum a_j-\sum b_{\ell}\gamma_{\ell} .
+\]
+The original thresholds for a test \(M\) on the factored lists are
+\(L_{\ell}=M_{\ell}+\gamma_{\ell}\). By~\eqref{eq:lower} every finite test
+therefore has \(g(M)\le R-m_x\). By~\eqref{eq:upper},
+\(M_{\ell}=L_{\ell}(E)-\gamma_{\ell}\) attains this upper bound. In particular
+\[
+ 0\le R-m_x\le d .
+\]
+The lower inequality uses \(M=0\), which has zero cost. The upper
+inequality uses \(m_x\ge0\), \(\gamma_{\ell}\ge0\) and \(a_j\le1\). Apply the weak test of
+Theorem~\ref{thm:linear} at \(A=R-m_x\). The number of lists is bounded
+by~\eqref{eq:lists}. We obtain equality at cost bounded solely by \(d,I\).
+Formula~\eqref{eq:sector} gives \(P\) with \(q a(P)\le m_x\), and \(A_X(P)\le
+d+C(M)\). Since \(m_x\le a(P)\le q a(P)\), this gives \(a(P)=m_x\) even at
+\(m_x=0\).
+
+In the smooth case the entire argument uses the single substitution \(y_j=tU_j\)
+with \(\gamma_{\ell}=0\). In particular
+\[
+ m_x=d-\max_M(b\cdot M-C(M))
+\]
+for an lc product. Here \(C\) counts jets of the unrestricted series \(U\). The
+first free coefficient in Section~\ref{sec:linear} can be in any one of these \(d\)
+series. The estimate applies in every fixed dimension.
+
+For a non-lc pair satisfying~\eqref{eq:lists}, use a negative \(E\) centered at the
+point. Equation~\eqref{eq:upper} gives a finite test with \(g(M)>R\). If \(R<0\),
+zero thresholds in the factored lists already work. Otherwise \(0\le R\le d\), and
+the strict test in Theorem~\ref{thm:linear} works at bounded cost.
+Formula~\eqref{eq:sector} gives a prime with \(q a(P)\le R-g(M)<0\) and \(A_X(P)\le
+d+C(M)\). In both cases we may use
+\[
+ D=d+K(1+d),
+\]
+with \(K\) as in Theorem~\ref{thm:linear} for \(h=d\) and the list bound
+in~\eqref{eq:lists}. This also covers the ordinary blowup when~\eqref{eq:lists}
+fails.
+
+Take any integer \(N>D/\min I\) for \(I\ne\varnothing\). At a prime of ambient
+discrepancy at most \(D\) centered at the point, two ideals congruent modulo
+\(\mm_x^N\) have equal orders below \(N\), or both orders are at least \(N\).
+Indeed, \(\ord_E\mm_x\ge1\), so equality of the sums with \(\mm_x^N\) gives
+equality of the orders truncated at \(N\). In the latter case the contribution of
+the one factor exceeds \(D\), giving negativity on both sides. A bounded negative
+witness therefore transfers either way. If both products are lc, bounded computing
+primes on the two sides give both inequalities for the MLD. This proves the
+congruence assertion. For \(I=\varnothing\) it is vacuous.
+
+\subsection{The ascending chain condition with varying inertia}\label{sec:acc}
+
+For smooth germs the ambient discrepancy of a bounded computation
+and the list orders are integers. On lc pairs they are bounded by \(D\)
+and, for each list, \(D/\min I\), respectively. We may fix the number
+of lists by~\eqref{eq:lists}. In a strictly increasing sequence of
+nonnegative values, pass to a subsequence making these integers
+constant and the exponents componentwise nondecreasing. The resulting
+values are nonincreasing, a contradiction. For quotients we have the
+bounded integer \(A_X(E)-\sum_j a_j\) in~\eqref{eq:upper}. We must
+also compare the fractional terms.
+
+Suppose that \(m_i\) is strictly increasing for a sequence of finite quotient
+germs. Discard any non-lc entry. We may replace each ideal by a subideal generated
+by at most \(d\) elements without changing its orders over the point. In fact on a
+log resolution the pulled-back generators generate the invertible transformed
+ideal. On the fiber, of dimension at most \(d-1\), \(d\) general linear
+combinations have no common zero after this fixed factor is removed. This follows
+by the incidence dimension bound since at each point the \(d\) vanishing conditions
+on the choices are independent. The transformed ideals agree near the fiber by
+properness, giving the stated orders. Pad by zero where necessary.
+
+By~\eqref{eq:lists} fix the number and types of lists, and arrange \(b_{i\ell}\)
+nondecreasing in \(i\).
+
+Use a bounded computing prime \(E_i\) and the data \(a_i,L_i\) of
+Section~\ref{sec:upper} at each index. By~\eqref{eq:lower} and~\eqref{eq:upper},
+\begin{equation}\label{eq:acc}
+ c_i=c(a_i,L_i)=A_{X_i}(E_i)-\sum_h a_{ih},\quad
+ m_i=\sum_h a_{ih}+c_i-\sum_{\ell} b_{i\ell}L_{i\ell}.
+\end{equation}
+The \(c_i\) are bounded integers, so take them constant. The \(L_{i\ell}\) are
+bounded by \(D/\min I\) when there are lists. Each present monomial \(y^\beta\) of
+a generator in list \(\ell\) has integral deficit
+\[
+ D_{i\ell}(\beta)=L_{i\ell}-\beta\cdot a_i
+\]
+by the character identity. Take a diagonal subsequence with presence in each
+generator eventually fixed for every monomial and with the deficit of every persistent term constant from
+some index onward. This is possible since \(L_{i\ell}\)
+is bounded and \(0<a_{ih}\le1\), so for fixed \(\beta\) the integral deficits range
+over a finite set.
+
+For each generator let \(S\) be its \emph{persistent support}, the exponents
+eventually present. Among \(S\), the set \(P\) with positive limiting deficit is
+finite. Otherwise Dickson's lemma gives a chain \(\beta^{(1)}<\beta^{(2)}<\cdots\)
+in the product order. Along it limiting positive integers decrease strictly, since
+differences for comparable present terms are positive integers. For the complement
+\(S\setminus P\), the finitely many minimal vectors have eventually nonpositive
+deficits. Positivity of every coordinate of \(a_i\) gives the following two
+simultaneous conclusions at each sufficiently late index.
+
+\begin{enumerate}
+\item Every term of \(P\) is present with its fixed positive deficit.
+\item Every vector of \(S\setminus P\) has nonpositive deficit, even if absent at this index.
+\end{enumerate}
+
+This holds for all the finitely many generators. Each boundary list has some
+persistent term by~\eqref{eq:lists}. The same holds in the union of generators for
+a nonunit ideal list by its order at the ordinary blowup. Indeed a term of total
+degree at most \(d/\min I\) occurs at every index. Only finitely many such terms
+and generators are possible, and their presence has stabilized.
+
+Let \(H_i\) be the cyclic group generated by \(a_i\bmod\Z^d\) in the compact torus.
+The nonempty closed subsets of a compact metric space form a compact space in the
+Hausdorff metric. Pass to a subsequence with limit \(H\), a closed subgroup by
+continuity of subtraction. Eventually \(H_i\subset H\). Indeed the quotient by
+\(H\) is a torus by the closed subgroup theorem for compact Lie groups. The images
+of \(H_i\) there tend uniformly to zero. A torus has a neighborhood of zero
+containing no nontrivial subgroup, as is seen by taking multiples of a nonzero
+coordinate.
+
+Fix one sufficiently late index \(i\). Since \(a_i\bmod\Z^d\in H\), Hausdorff
+convergence gives positive rational vectors \(\alpha_j\to a_i\) lifting elements of
+\(H_j\). Use the lift near \(a_i\), allowing entries above one. It represents a
+power of the chosen inertia generator at index \(j\). Choose a persistent exponent
+\(\beta_{\ell}^0\) in each list, present also at \(i\), and put
+\[
+ L'_{j\ell}= L_{i\ell}+\beta_{\ell}^0\cdot(\alpha_j-a_i).
+\]
+These thresholds are positive eventually since the lists pass through the point.
+For each term present at \(j\) put
+\(D'_{j\ell}(\beta)=L'_{j\ell}-\beta\cdot\alpha_j\). We have
+\[
+ D'_{j\ell}(\beta)=D_{i\ell}(\beta_{\ell}^0)+(\beta_{\ell}^0-\beta)\cdot\alpha_j\in\Z.
+\]
+Indeed the two terms in the last difference of exponents have the same character at
+\(j\), including on powers of the generator. For a fixed persistent term the new
+deficit tends to \(D_{i\ell}(\beta)\), hence eventually equals it. Here the
+expression for \(D_{i\ell}\) makes sense even for an absent term at \(i\).
+
+Only finitely many monomials can have positive new deficit, since the coordinates
+of \(\alpha_j\) are bounded below by a positive constant for this fixed \(i\).
+Nonpersistent members of that finite set are absent eventually. Therefore exactly
+the terms of \(P\) in each generator have positive new deficits and these agree
+with their original deficits at \(j\).
+
+We now compare two systems at the \emph{same} index \(j\), keeping all coefficients
+of the generators fixed. At a common sufficiently large jet length, for a generator
+with coefficients \(f_\beta\) the original equations are, for positive integers
+\(p\),
+\begin{equation}\label{eq:row}
+ \sum_{D_{j\ell}(\beta)\ge p}
+ f_\beta\,[t^{D_{j\ell}(\beta)-p}](U(t)^\beta)=0.
+\end{equation}
+Here \([t^k]\) denotes coefficient extraction. Only finitely many rows are nonzero.
+Include zero rows as needed. Write \(U_h(t)=\sum_{n\ge0}U_{hn}t^n\). Scale the
+coefficient \(U_{hn}\) by \(\lambda^{\alpha_{jh}-a_{jh}}\) and the row in~\eqref{eq:row} by
+\(\lambda^{L_{j\ell}-L'_{j\ell}}\), clearing all rational denominators by one
+common multiplier. Before clearing denominators the exponent of a summand is
+\[
+ L_{j\ell}-L'_{j\ell}+\beta\cdot(\alpha_j-a_j)
+ =D_{j\ell}(\beta)-D'_{j\ell}(\beta).
+\]
+It vanishes on \(P\) and is positive on every other summand. Thus the equations
+at zero are exactly the new equations. For nonzero \(\lambda\) the change is
+invertible.
+
+The original equations are homogeneous of weights \(a_{jh}+n>0\) on the jet
+coefficients, of row degree \(L_{j\ell}-p\). The locus contains the origin since
+all generators vanish at the point. The connected scaling group preserves each
+irreducible component, and all its orbits tend to the origin under contraction by
+the positive weights. Every component therefore contains the origin. Hence a
+largest component after the invertible change over the punctured line has closure
+meeting the zero fiber at the origin. Cutting by \(\lambda=0\) loses at most one
+dimension there, giving \(c(\alpha_j,L'_j)\le c_j=c_i\).
+
+By~\eqref{eq:lower}, monotonicity of the exponents and positivity of \(L'_j\),
+\[
+\begin{aligned}
+ m_j &\le \sum_h\alpha_{jh}+c(\alpha_j,L'_j)-\sum_\ell b_{j\ell}L'_{j\ell}\\
+ &\le \sum_h\alpha_{jh}+c_i-\sum_\ell b_{i\ell}L'_{j\ell}.
+\end{aligned}
+\]
+Taking the upper limit with \(i\) fixed gives
+\[
+ \limsup_{j\to\infty}m_j
+ \le \sum_h a_{ih}+c_i-\sum_\ell b_{i\ell}L_{i\ell}=m_i
+\]
+by~\eqref{eq:acc}.
+This contradicts \(m_{i+1}>m_i\). With empty lists the same comparison uses only
+the subgroup approximation. This proves Theorem~\ref{thm:main}.\hfill\(\square\)
+
+\section{Further singular classes}\label{sec:more}
+
+\subsection{Small models and toric germs}\label{sec:small}
+
+\begin{corollary}\label{cor:small}
+Let \(X\) be normal and admit a proper small birational morphism from a variety
+with finite quotient singularities. With \(d,I\) as in Theorem~\ref{thm:main} and
+\(K_X+B\) real Cartier, the values \(m_x\) satisfy ACC. If \(X\) is
+\(\Q\)-Gorenstein, all conclusions of Theorem~\ref{thm:main} hold. In particular
+they hold on \(\Q\)-Gorenstein toric germs for every such boundary and every
+allowed ideal product, without torus invariance. In the toric case as
+well, \(K_X+B\) must be real Cartier.
+\end{corollary}
+
+\begin{proof}
+Let \(f\colon V\to X\) be the morphism, with no exceptional divisors, \(B_V\) the
+strict transform. Then \(K_V+B_V=f^*(K_X+B)\) by equality off a subset of
+codimension at least two. Pull the ideals back. All log discrepancies of the pairs
+agree. Ambient discrepancies agree as well when \(K_X\) is \(\Q\)-Cartier. In the
+lc case choose a computing divisor on \(X\) and let \(Z\) be the closure of its
+center on \(V\). This lies in the fiber over \(x\). The MLD at the generic point of
+\(Z\) is precisely \(m_x\), since every competing divisor there also has center
+\(x\) below.
+
+To reduce to closed points, work near the generic point of \(Z\). Choose regular
+functions whose restrictions give a separating transcendence basis on \(Z\). Pass
+to the generic fiber over the resulting affine space of dimension \(\dim Z\). The
+specified point becomes closed with finite separable residue extension. Since \(f\)
+is small, no divisor maps to \(x\) for \(d\ge2\), so \(\dim Z\le d-2\). After
+algebraic closure of the base function field, choose one geometric lift. This is a
+quotient germ of dimension \(d-\dim Z\). Indeed an \'etale quotient presentation
+pulls back to the generic fiber, the smooth cover stays smooth there by generic
+smoothness, and taking invariants commutes with localization and field extension
+by the averaging projector. Vertical divisors
+disappear. Horizontal prime divisors are geometrically reduced at their generic
+points in characteristic zero and distinct ones share no component, so coefficients
+are unchanged.
+
+A log resolution principalizing \(Z\) and the lists restricts to such a resolution
+on the generic fiber, by localization and generic smoothness of the finitely many
+strata. Discrepancies are unchanged, as seen by wedging relative top forms with the
+differentials of the chosen functions. The components above \(Z\) dominating it
+give the components over the new closed point. After field extension they split
+without ramification and the geometric points are conjugate. The normal crossings
+minimum therefore gives the same value at each geometric lift.
+
+Conversely, a bounded computing prime there and a proper model
+carrying it are defined over some finite extension, since their
+defining data are of finite type. Restriction through this separable constant
+extension preserves the orders and discrepancies by \'etaleness. A prime on the
+generic fiber spreads to a divisor dominating \(Z\) on a model over a neighborhood,
+by taking the closure of its model and divisor, with the same differential
+calculation. Thus a bounded computation returns to \(X\) when ambient discrepancies
+are defined. The ground fields after algebraic closure are abstractly isomorphic to
+\(\C\) by transcendence degree. There are only the dimensions \(2,\ldots,d\) to
+consider. Take the maximum of their bounds. ACC is preserved under this finite
+union.
+
+The single possible non-lc value \(-\infty\) does not affect ACC.
+When \(K_X\) is \(\Q\)-Cartier and the pair is non-lc, a negative divisor
+centered at \(x\) has center in the fiber. At
+a general closed point of that center the pair on \(V\) is non-lc. A bounded
+negative witness there works downstairs. Congruence then follows as in
+Section~\ref{sec:bounded}. This proves the claim for small models.
+
+For a toric germ, triangulate the fan using only existing rays, for example by a
+compatible pulling triangulation in a fixed ordering. The resulting refinement is
+proper with no new rays, hence small. A simplicial affine toric chart is a finite
+abelian quotient of a smooth chart, by passing to a finite-index lattice in which
+its primitive ray generators are part of a basis \cite{CLS}.
+\end{proof}
+
+\newpage
+\begin{example}[The boundary condition on a toric base]\label{ex:cartier}
+Consider the cone in \(\R^3\) with primitive generators
+\[
+ v_1=(0,0,1),\quad v_2=(1,0,1),\quad
+ v_3=(1,1,1),\quad v_4=(0,1,1)
+\]
+in the lattice \(\Z^3\). The height coordinate gives a Cartier
+canonical class on the affine toric variety. Put \(B=D_1\), the invariant
+prime for \(v_1\). The relation \(v_1+v_3=v_2+v_4\) precludes a linear
+form taking the values \(1,0,0,0\) on these four rays. Thus \(B\)
+is not real Cartier near the closed orbit.
+
+Each diagonal of the square gives a small resolution, since the
+maximal cones in either subdivision are unimodular. The primitive
+vector \(u=(1,1,2)\) defines the same divisorial valuation on the
+two models. Its ambient log discrepancy is two. On the first
+subdivision \(u=v_1+v_3\), so the order of the strict transform of
+\(D_1\) is one. On the second \(u=v_2+v_4\), so that order is zero.
+The log discrepancies of the transformed pairs are therefore one
+and two. Choosing a small model cannot supply a well-defined
+discrepancy for this boundary on the base.
+\end{example}
+
+\subsection{Local complete intersections}\label{sec:lci}
+
+\begin{corollary}\label{cor:lci}
+For normal complex local complete intersection germs of fixed dimension \(d\ge2\),
+closed-point MLDs of products of ideals with exponents in a fixed positive DCC set
+satisfy ACC. The same holds with sums of effective Cartier divisors having
+coefficients in the set. The level of ideal-adic constancy for the products can be
+chosen in terms of \(d,I\). For isolated singularities in dimension at least four,
+the boundary may be any effective divisor with coefficients in \(I\). On each fixed
+normal klt local complete intersection germ there is also a bound for the intrinsic
+ambient discrepancy of a computing prime or a negative witness. This bound may
+depend on the germ and \(I\).
+\end{corollary}
+
+\begin{proof}
+Embed the germ minimally in a smooth germ \(V\) of dimension \(n\), with defining
+ideal \(J\subset\mm^2\) when \(n>d\). One obtains this embedding by eliminating the
+independent linear equations in an initial smooth embedding. By precise inversion
+of adjunction for local complete intersections \cite[Corollary~3.2]{EM}, for ideals
+\(\mathfrak a_{\ell}\) and their inverse images \(\widetilde{\mathfrak a}_{\ell}\),
+\[
+ m_x\left(X,\prod_\ell\mathfrak a_{\ell}^{b_{\ell}}\right)
+ =
+ m_x\left(V,J^{\,n-d}
+ \prod_\ell\widetilde{\mathfrak a}_{\ell}^{b_{\ell}}\right).
+\]
+Omit \(J\) in codimension zero. For a nonnegative value the ordinary blowup of
+\(V\) at \(x\) gives
+\[
+ 0\le n-(n-d)\ord_x J-\sum_{\ell} b_{\ell}\ord_x\widetilde{\mathfrak a}_{\ell}
+ \le n-2(n-d)
+\]
+when \(n>d\). Thus \(n\le2d\). Apply Theorem~\ref{thm:main} in the finitely many
+ambient dimensions, adjoining the positive integers through \(d\) to the
+coefficient set. If \(n>2d\) every value is \(-\infty\). Congruence lifts to the
+inverse-image ideals with the same exponent of the point ideal, because the inverse
+image of \(\mm_{X,x}^N\) is \(J+\mm_{V,x}^N\). Effective Cartier divisors are
+principal locally. This proves both assertions, in particular for normal hypersurfaces.
+
+For an isolated singularity of dimension at least four, the punctured
+spectrum is regular and its Picard group is trivial by Grothendieck's
+parafactoriality theorem \cite[Expos\'e~XI, Th\'eor\`eme~3.13]{SGA}.
+Every Weil divisor is principal there and hence on the normal local
+scheme, since the omitted point has codimension at least two.
+
+Now fix a klt germ \((X,x)\) and a prime \(F\) over \(x\). The empty
+product is immediate. Otherwise \(F\) either witnesses negativity or
+bounds the number of nonunit factors by \(A_X(F)/\min I\), since each
+has order at least one at \(F\). In the latter case enlarge each ideal
+by \(\mm_x^N\) at the uniform congruence level. The MLD is unchanged.
+These ideals form a family of finite type. If
+\(s=\dim_\C(\OO_{X,x}/\mm_x^N)\), choose lifts of a basis. At most
+\(s\) linear combinations of the lifts, together with generators of
+\(\mm_x^N\), generate each enlarged ideal.
+
+There is a finite stratification with simultaneous resolutions of the enlarged
+ideals and the point on the fixed germ. Indeed first resolve the fixed variety and
+point, then principalize the families over each irreducible parameter space's
+function field with normal crossings relative to the existing divisors. Spread out
+the finite sequence over a smooth dense open, shrinking for relative smoothness of
+the centers and all relevant intersections, and for the ideal equalities and
+divisor multiplicities.
+
+One may work on a fixed affine neighborhood of the point. These conditions persist
+after shrinking by generic smoothness and constructibility of images of failure
+loci. Blowups in smooth relative centers commute with these fiber restrictions in
+relative local coordinates. Noetherian induction gives the stratification and a
+bound on the ambient discrepancies of its resolution components, since the initial
+canonical divisor data are fixed and the same finite blowup formulas apply after
+splitting components.
+
+The enlarged ideals are units off the point, so on a klt ambient germ any negative
+component is over the point. In the lc case a resolution component there computes
+by the normal crossings minimum. Write \(a^+(E)\) for the discrepancy after
+enlargement. By containment, \(a(E)\le a^+(E)\), so a negative witness transfers to
+the original product. In the lc case a computing component for the enlarged product
+satisfies
+\[
+ m_x\le a(E)\le a^+(E)=m_x .
+\]
+The bound obtained from the strata and \(A_X(F)\) is intrinsic to the fixed germ.
+The inversion identity alone gives a computing prime on the embedding space \(V\).
+\end{proof}
+
+\subsection{Scope and open cases}
+
+Even the empty smooth pair has \(m_x=d\), so a discrepancy bound
+must depend on dimension. On a nonfactorial local complete
+intersection, clearing unrelated Cartier indices can produce exponents
+tending to zero. Our reduction to ideals does not cover such a set.
+
+The general questions remain open for arbitrary singular klt germs
+outside the quotient, small-model and local complete intersection
+classes. Bounding the canonical index alone supplies no smooth
+cover of the kind used in Section~\ref{sec:quot}. The analogous general questions
+in positive characteristic also remain open. The proof uses
+characteristic-zero resolution, relative elimination, separable
+root lifting and tame inertia.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Author contributions and use of AI}
+\section*{Author contributions and use of AI}
+\begingroup
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+% Preserve individual letters when copying the statement from the PDF.
+\ifdefined\XeTeXversion
+  \font\statementfont="[lmroman10-regular.otf]:-liga" at 10.95pt
+  \statementfont
+\fi
+\noindent
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+\par
+\endgroup
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.36em}
+
+\bibitem{Ch}
+C.~Chevalley, \emph{Invariants of finite groups generated by reflections},
+Amer. J. Math. \textbf{77} (1955), 778--782.
+
+\bibitem{CL}
+R.~Cluckers and F.~Loeser,
+\doi{10.1007/s00222-008-0114-1}{Constructible motivic functions and motivic integration},
+Invent. Math. \textbf{173} (2008), 23--121.
+
+\bibitem{CLS}
+D.~A. Cox, J.~B. Little and H.~K. Schenck, \emph{Toric Varieties},
+Graduate Studies in Mathematics \textbf{124}, American Mathematical
+Society, Providence, RI, 2011.
+
+\bibitem{EM}
+L.~Ein and M.~Musta\c{t}\u{a},
+\doi{10.1353/ajm.2004.0044}{Inversion of adjunction for local complete
+intersection varieties}, Amer. J. Math. \textbf{126} (2004), 1355--1365.
+
+\bibitem{EMY}
+L.~Ein, M.~Musta\c{t}\u{a} and T.~Yasuda, \emph{Jet schemes, log
+discrepancies and inversion of adjunction}, Invent. Math. \textbf{153}
+(2003), 519--535.
+
+\bibitem{GS}
+S.~Ginsburg and E.~H. Spanier,
+\doi{10.2140/pjm.1966.16.285}{Semigroups, Presburger formulas, and languages},
+Pacific J. Math. \textbf{16} (1966), 285--296.
+
+\bibitem{SGA}
+A.~Grothendieck, \emph{Cohomologie locale des faisceaux coh\'erents et
+th\'eor\`emes de Lefschetz locaux et globaux} (SGA~2),
+Expos\'e~XI, Documents Math\'ematiques \textbf{4},
+Soci\'et\'e Math\'ematique de France, Paris, 2005.
+
+\bibitem{Hir}
+H.~Hironaka, \emph{Resolution of singularities of an algebraic variety
+over a field of characteristic zero. I, II}, Ann. of Math. (2)
+\textbf{79} (1964), 109--203, 205--326.
+
+\bibitem{Kol}
+J.~Koll\'ar, \emph{Lectures on Resolution of Singularities},
+Annals of Mathematics Studies \textbf{166}, Princeton University Press,
+Princeton, NJ, 2007.
+
+\bibitem{MN}
+M.~Musta\c{t}\u{a} and Y.~Nakamura,
+\doi{10.1090/conm/712/14351}{A boundedness conjecture for minimal log
+discrepancies on a fixed germ}, in \emph{Local and Global Methods in
+Algebraic Geometry}, Contemp. Math. \textbf{712}, American Mathematical
+Society, Providence, RI, 2018, 287--306.
+
+\bibitem{PR}
+A.~Parusi\'nski and G.~Rond,
+\doi{10.1016/j.jalgebra.2012.05.003}{The Abhyankar--Jung theorem},
+J. Algebra \textbf{365} (2012), 29--41.
+
+\bibitem{Pas}
+J.~Pas, \doi{10.1515/crll.1989.399.137}{Uniform \(p\)-adic cell
+decomposition and local zeta functions}, J. Reine Angew. Math.
+\textbf{399} (1989), 137--172.
+
+\bibitem{ST}
+G.~C. Shephard and J.~A. Todd, \emph{Finite unitary reflection groups},
+Canad. J. Math. \textbf{6} (1954), 274--304.
+
+\bibitem{Sho}
+V.~V. Shokurov, \emph{Letters of a bi-rationalist. V. Minimal log
+discrepancies and termination of log flips}, Proc. Steklov Inst. Math.
+\textbf{246} (2004), 315--336.
+
+\end{thebibliography}
+
+\end{document}

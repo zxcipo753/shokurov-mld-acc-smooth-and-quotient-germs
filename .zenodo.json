@@ -1,0 +1,26 @@
+{
+  "title": "Minimal log discrepancies on smooth and finite quotient germs in fixed dimension",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "email": "qianpeng@student.unimelb.edu.au",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "description": "For every fixed dimension d ≥ 2, we prove the ascending chain condition for minimal log discrepancies at closed points of smooth complex germs and finite quotient germs with boundary coefficients and ideal exponents in a fixed set satisfying the descending chain condition. We bound the ambient log discrepancy of a computing divisor or a negative witness on the quotient independently of the group order. We also prove uniform ideal-adic constancy. The proof gives a linear bound for the codimension needed to satisfy simultaneous order inequalities and compares contact loci for varying cyclic inertia groups. The results extend to Q-Gorenstein germs admitting a proper small birational morphism from a variety with quotient singularities, including Q-Gorenstein toric germs, under the condition that K_X + B is real Cartier. For normal local complete intersections we obtain the ascending chain condition and uniform ideal-adic constancy for ideal products, together with an intrinsic discrepancy bound on each fixed Kawamata log terminal germ.",
+  "keywords": [
+    "minimal log discrepancy",
+    "ascending chain condition",
+    "quotient singularities",
+    "jet schemes",
+    "local complete intersections"
+  ]
+}
