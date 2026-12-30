@@ -1,7 +1,7 @@
 # Minimal log discrepancies on smooth and finite quotient germs in fixed dimension
 
 Qian Peng and Peiwei Wu  
-v1.0.1 · December 28, 2026
+December 28, 2026
 
 [Zenodo series](https://doi.org/10.5281/zenodo.25707751)
 
@@ -9,50 +9,66 @@ Correspondence may be addressed to Qian Peng at qianpeng@student.unimelb.edu.au.
 
 ## Reading the paper
 
-Open `main.pdf` for the preprint. The self-contained LaTeX source is `main.tex`.
-Theorem A gives the geometric result. Theorem B bounds the jet codimension
-needed to satisfy a weak or strict inequality on simultaneous orders.
-Sections 6 and 7 compare the contact loci with divisorial valuations and
-handle varying group orders. Section 8 treats further singularities.
+Read `main.tex` for the current source revision. The accompanying
+`main.pdf` is the [published v1.0.1 preprint](https://doi.org/10.5281/zenodo.25737824).
+It predates this revision. The release number in `CITATION.cff` refers to
+the unchanged verification software. The revised manuscript has no assigned
+release number.
 
-Fix a dimension d ≥ 2 and a set of positive real coefficients satisfying the
-descending chain condition (DCC). The ascending chain condition (ACC) concerns
-minimal log discrepancies at closed points. A bound on ambient log discrepancy
-applies to some prime attaining the minimum, including zero, or to some prime
-of negative log discrepancy in the non-log-canonical case.
+Fix a dimension d ≥ 2 and a positive coefficient set satisfying the descending
+chain condition (DCC). The ascending chain condition (ACC) concerns minimal
+log discrepancies at closed points. The bound on ambient log discrepancy
+selects a prime computing the minimum, including zero, or a prime witnessing
+negativity in the non-log-canonical case.
 
 | Germ | Scope of ACC | Discrepancy bound |
 | --- | --- | --- |
-| Smooth complex germ or finite quotient | DCC boundaries and ideal products | Uniform in d and the coefficient set, measured on the quotient without any bound on group order |
-| Base of a proper small birational morphism from a variety with quotient singularities, including the toric case | DCC boundaries and ideal products with K_X + B real Cartier on the base | Uniform when K_X is also Q-Cartier |
-| Normal local complete intersection | DCC ideal products and sums of effective Cartier divisors | Intrinsic on each fixed klt germ, with possible dependence on the germ |
+| Smooth complex germ or finite quotient | DCC boundaries and ideal products | Uniform in d and the coefficient set, measured on the quotient independently of group order |
+| Base of a proper small birational morphism from a variety with quotient singularities, including toric germs | DCC boundaries and ideal products with K_X + B real Cartier on the base | Uniform when K_X is also Q-Cartier |
+| Normal local complete intersection | DCC ideal products and sums of effective Cartier divisors | Intrinsic on each fixed germ and uniformly in a fixed flat separated family of finite type with normal local complete intersection fibers |
 
-The toric statement allows noninvariant boundaries and ideals. The real-Cartier
-condition on K_X + B applies also to Q-Gorenstein toric germs. An isolated
-normal local complete intersection of dimension at least four allows arbitrary
-effective DCC boundaries. The ideal-adic constancy assertions are uniform for
-smooth germs, finite quotients, the indicated Q-Gorenstein small-model cases
-and the local complete intersection ideal products.
+The toric statement allows noninvariant boundaries and ideals. On a normal
+local complete intersection whose singular locus has codimension at least
+four, arbitrary effective DCC boundaries are allowed.
 
-The argument leaves open the general case of singular Kawamata log terminal
-(klt) germs outside these classes and the general questions in positive
-characteristic.
+## Changes since v1.0.1
+
+* Theorem A now includes a uniform one-sided perturbation estimate. It
+  gives ACC for finite closed-point thresholds with levels in a fixed
+  nonnegative DCC set. Ideal-adic constancy fixes the germ, boundary and
+  exponents. On small models this constancy requires only that K_X + B
+  be real Cartier on the base.
+* Theorem B bounds the sum of the contact codimension and the orders
+  linearly in one plus the target. The smaller successful thresholds can
+  be chosen coordinatewise below the given ones. The bound is independent
+  of the number of lists, for both weak and strict comparisons.
+* For reduced complex schemes of fixed pure dimension d ≥ 1, Theorem C
+  proves finite determination at closed points for Mather–Jacobian minimal
+  log discrepancies with DCC ideal products nonzero on every component.
+  Bounded jets compute nonnegative values and detect negativity. A family
+  of cyclic quotient surfaces distinguishes this result from constancy
+  of ordinary minimal log discrepancies under changes of the germ.
+* The intrinsic bound for normal local complete intersections now covers
+  the families indicated above. The results do not cover arbitrary klt
+  singularities in all dimensions.
 
 ## Lean 4 companion
 
-The separate `Contacts` development proves a linear cost bound for lists of
-shifted monomial generators and ACC for real infima of monomial scores
-on positive vectors in the group generated by the integer lattice and one
-vector. For a finite cyclic group modulo the integer lattice, nonempty
-supports excluding zero and a common character within each list, it also
-gives a uniform computation bound and a transfer theorem assuming equal
-truncated orders. The bound is independent of the group order.
+The partial development in `Contacts-stage1.tar.gz` proves a linear cost
+bound for a fixed number of lists of shifted monomial generators and ACC
+for real infima of monomial scores on positive vectors in the group
+generated by the integer lattice and one vector. For a finite cyclic group
+modulo the integer lattice, nonempty supports excluding zero and a common
+character within each list, it also gives a uniform computation bound and
+a transfer theorem assuming equal truncated orders. The bound is
+independent of group order.
 
-The general reductions assume geometric input. The paper proves the selection of
-a largest component, the reduction to polynomial systems and their
-specialization, the comparison with divisors and the geometric corollaries. Neither
-main theorem is formalized in full. The companion's `SCOPE.md` lists the
-precise hypotheses. The finite examples below are separate tests.
+The general reductions assume geometric input. Theorems A, B and C are
+not formalized in full. The package retains the published Lean sources,
+export, build inputs and replay reports. Only the manuscript references,
+scope and integrity metadata have been updated. Its `SCOPE.md` lists the
+precise hypotheses. The finite examples below are separate tests and
+do not test the additions to this revision.
 
 ## Reproducing the finite checks
 
@@ -103,6 +119,6 @@ Check the distributed files before replacing any of them.
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-The manifest covers the five visible files other than itself.
-`CITATION.cff` provides the software citation and `.zenodo.json` contains
-the preprint metadata. The hidden metadata file is outside the manifest.
+The manifest covers the manuscript source, the archived PDF, this guide,
+the companion archive, the verifier, the software citation in `CITATION.cff`
+and the preprint metadata in `.zenodo.json`.

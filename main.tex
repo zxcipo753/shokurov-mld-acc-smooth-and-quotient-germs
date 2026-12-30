@@ -47,19 +47,22 @@ finite quotient germs in fixed dimension}
 \maketitle
 
 \begin{abstract}
-For each fixed dimension \(d\ge2\), we prove the ascending chain
-condition for minimal log discrepancies at closed points of smooth
-complex germs and finite quotient germs. Boundary coefficients and
-ideal exponents belong to a fixed set satisfying the descending chain
-condition. We bound the ambient log discrepancy of a computing divisor
-or a negative witness independently of the group order. We also prove
-uniform ideal-adic constancy. The proof bounds the codimension needed
-to realize simultaneous order inequalities and compares the resulting
-contact loci for different cyclic inertia groups. The results extend
-to \(\Q\)-Gorenstein germs with small quotient models, including toric
-germs, when \(K_X+B\) is real Cartier. For normal local complete
-intersections we obtain the ascending chain condition for ideal products
-and an intrinsic discrepancy bound on each fixed Kawamata log terminal germ.
+For every \(d\ge2\), minimal log discrepancies at closed points of
+smooth complex germs and finite quotient germs of dimension \(d\)
+satisfy the ascending chain condition for boundary coefficients and
+ideal exponents in a fixed descending chain condition set. We bound
+the ambient log discrepancy of a computing divisor or a negative
+witness on the quotient independently of the group order. We prove
+uniform ideal-adic constancy for fixed boundary and exponents, and
+ACC for finite thresholds at levels in a fixed nonnegative DCC set.
+Our main estimate bounds the codimension and the sum of the orders
+needed to reach a given gain in simultaneous contact conditions,
+independently of their number. For reduced complex schemes of fixed
+pure dimension \(d\ge1\), bounded jets at a closed point compute a
+nonnegative Mather--Jacobian minimal log discrepancy or detect
+negativity, also for DCC ideal products nonzero on every component.
+We give applications to small models, toric germs and normal local
+complete intersections.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -77,25 +80,43 @@ the fixed-germ ascending chain condition from the proposed bound
 there is a further difficulty. Bounded discrepancies can have
 unbounded denominators.
 
-For smooth threefolds Kawakita proved ACC, uniform ideal-adic
-constancy and bounded computation for real ideals with DCC exponents
-\cite[Theorems~1.1, 1.3 and~1.4]{Kaw}. For threefold pairs, Han, Liu
-and Luo obtained a uniform bound on terminal ambient germs when the
-minimal log discrepancy is at least one \cite{HLL}. Liu's preprint
-\cite[Theorem~1.4]{Liu} treats ACC for threefold pairs with DCC
-boundaries. In arbitrary dimension Ambro proved ACC for toric pairs
-\cite[Theorem~1]{Amb}. Nakamura and Shibata gave a contact formula
-for quotients and proved ACC for quotient singularities with empty
-boundary and trivial ideal product
+Kawakita proved all three assertions of bounded computation,
+ideal-adic constancy and ACC for real ideals on smooth threefolds
+with DCC exponents, and ACC on terminal quotient threefold germs
+of bounded index \cite[Theorems~1.1, 1.3, 1.4 and Corollary~1.5]{Kaw}.
+His subsequent results on a fixed normal threefold include ACC for
+pairs and ideal-adic constancy \cite[Theorems~1.1 and~1.3]{KawFixed}.
+Han, Liu and Luo bounded a computing discrepancy on terminal
+threefold germs for pairs of minimal log discrepancy at least one
+\cite[Theorem~1.2]{HLL}. Liu's preprint \cite[Theorem~1.4]{Liu}
+treats ACC for log canonical threefold pairs with DCC boundaries.
+
+In arbitrary dimension Ambro proved ACC for torus-invariant pairs
+\cite[Theorem~1]{Amb}. For invariant lc pairs at a torus fixed
+point in the \(\Q\)-Gorenstein case, a computing discrepancy
+\(A_X(E)\le d\) is known \cite[Theorem~E.1]{HLL}.
+Nakamura and Shibata gave a contact formula and
+a reduction to cyclic groups for quotients with ideals. They proved
+ACC for the quotient singularities themselves
 \cite[Corollaries~4.11 and~4.12, Theorem~4.14]{NS}.
-Here the ideals can vary without a degree bound. Even in a fixed
-dimension, comparing the contact equations for two different inertia
-groups requires control of which monomials contribute to each jet.
+In a different direction Han, Liu and Qi obtain ACC for klt pairs
+of local volume bounded away from zero and a computing bound in
+the \(\Q\)-Gorenstein case \cite[Theorems~1.3 and~1.6]{HLQ}.
+Here both the ideals and the quotient presentations vary. Terms of
+arbitrarily high degree can enter even the first contact equation
+when a coordinate weight approaches zero.
+
+Two companion papers build on the contact argument. They treat,
+among other cases, arbitrary complex klt threefold germs and tame
+quotients in large characteristic \cite{PWthree}, and fixed klt
+fourfolds and crepant quotients of local complete intersections
+\cite{PWfour}. We use neither result here.
 
 \subsection{Conventions}
 
-We work with normal complex algebraic germs \((X,x)\) at closed
-points. A prime over \(X\) is a prime divisor \(E\) on a normal
+Unless otherwise specified we work with normal complex algebraic germs
+\((X,x)\) at closed points. A prime over \(X\) is a prime divisor \(E\)
+on a normal
 proper birational model \(f\colon X'\to X\), identified with its
 normalized valuation. Write \(c_X(E)\) for its center. Consider an
 effective real divisor \(B\) with \(K_X+B\) real Cartier and a product
@@ -134,20 +155,26 @@ This includes the trivial group.
 
 \begin{theorem}\label{thm:main}
 Fix \(d\ge 2\) and \(I\) as above. Let \((X,x)\) vary over
-\(d\)-dimensional finite quotient germs. Allow all effective boundaries
-with coefficients in \(I\) and all ideal products with exponents in
-\(I\). Then the values \(m_x\) satisfy ACC. There are constants
+\(d\)-dimensional finite quotient germs. Allow all effective divisors
+\(B\) with coefficients in \(I\) and all ideal products \(\mathfrak a\)
+with exponents in \(I\). Then the values \(m_x\) satisfy ACC. There are constants
 \(D=D(d,I)\) and \(N=N(d,I)\) with the following properties.
 \begin{enumerate}
 \item If the germ is lc, some computing prime \(E\) has \(A_X(E)\le D\).
 \item If the germ is non-lc, some negative witness \(E\) has \(A_X(E)\le D\).
 \item With \(B\) and the exponents fixed, \(m_x\) is unchanged if
-each \(\mathfrak a_\ell\) is replaced by an ideal
+each \(\mathfrak a_\ell\) is replaced by a nonzero ideal
 \(\mathfrak b_\ell\) satisfying
 \[
  \mathfrak a_\ell+\mm_x^N=\mathfrak b_\ell+\mm_x^N .
 \]
 This includes the value \(-\infty\).
+\item For every DCC set \(J\subset\R_{\ge0}\) there is an
+\(\eta=\eta(d,I,J)\in(0,1)\) such that, for every \(s\in J\),
+\begin{equation}\label{eq:perturb}
+ \mld_x(X,(1-\eta)B,\mathfrak a^{1-\eta})\ge s-\eta
+ \quad\Longrightarrow\quad m_x\ge s .
+\end{equation}
 \end{enumerate}
 \end{theorem}
 
@@ -157,15 +184,35 @@ independent of both the group and its representation.
 Example~\ref{ex:lift} shows why one must distinguish a divisor on \(X\)
 from a lift to a smooth cover.
 
-Corollary~\ref{cor:small} extends the theorem to \(\Q\)-Gorenstein
-germs admitting a proper small birational morphism from a variety
-with quotient singularities. This covers \(\Q\)-Gorenstein toric
-germs, with no invariance assumption on the boundary or the ideals.
-Here \(K_X+B\) must be real Cartier, including in the toric case.
-Corollary~\ref{cor:lci} gives ACC and uniform ideal-adic constancy
-on normal local complete intersections for ideal products, including
-sums of effective Cartier divisors. On each fixed klt local complete
-intersection the intrinsic bound can depend on the germ.
+Estimate~\eqref{eq:perturb} varies the coefficients and the
+level simultaneously. Birkar and Shokurov deduced a perturbation
+result for a fixed positive level from ACC under an lc hypothesis
+on the larger pair \cite[Main Proposition~2.1]{BS}. For a
+threefold threshold gap under rationality and singularity
+hypotheses see \cite[Theorem~1.5]{Liu}. Here even the original
+pair may be non-lc. The estimate gives ACC both for values and for
+thresholds with varying levels (Corollary~\ref{cor:thresholds}).
+It asserts no common interval of linearity. As the terminal cyclic
+quotient threefold and its boundary vary, the possible breakpoints
+are dense in \((0,1)\)
+\cite[Theorem~1.1]{LiuLine}.
+
+Corollary~\ref{cor:small} treats small models with quotient
+singularities, including simplicial subdivisions of toric germs.
+No torus invariance of the data is required. On the base we require
+\(K_X+B\) real Cartier, and for the ambient bound also \(K_X\)
+\(\Q\)-Cartier. Corollary~\ref{cor:lci} treats normal local complete
+intersections. More generally, Theorem~\ref{thm:jets} gives a
+weighted form of Ishii's finite determination conjecture
+\cite[Conjectures~1.1 and~1.2]{Ish} over \(\C\).
+For comparison, de Fernex and Docampo prove ACC for log Jacobian
+canonical thresholds of ideals on log Jacobian canonical schemes
+of fixed pure dimension, and lower semicontinuity of the
+Mather--Jacobian value at closed points of a fixed effective pair
+\cite[Corollaries~4.13 and~4.14]{dFD}. In our finite determination
+result even the ambient germ may vary with its truncated local
+ring fixed. Example~\ref{ex:truncation} shows why one cannot do this
+for ordinary minimal log discrepancies on quotient surfaces.
 
 \subsection{Method of proof}
 
@@ -176,28 +223,35 @@ the boundary and ideals. In the lc case we obtain
 \[
  m_x=d-\max_M\{b\cdot M-C(M)\}.
 \]
-The question is how much codimension is needed to attain this maximum.
-Theorem~\ref{thm:linear} answers a more general question for restricted
-series over a power series ring. It bounds the least cost of achieving
-\(b\cdot M-C(M)\ge A\), or the strict inequality, by a constant times
-\(1+A\). The linear dependence matters because fixing a common initial
-part of the series increases the target \(A\) in the induction.
+We ask how much codimension is needed to reach a prescribed gain
+\(b\cdot M-C(M)\ge A\), or \(>A\). Theorem~\ref{thm:linear}
+bounds both the cost and the sum of the thresholds linearly in
+\(1+A\), even for arbitrary restricted series. To see why a linear
+bound is natural, follow a largest component up to the first
+coefficient that varies. Fixing the preceding \(L\) coefficients in
+each of \(h\) variables raises the target by \(hL\). Freezing one
+generic series then removes a variable. If induction does not suffice,
+\(L\) is comparable to the entire cost. This long common prefix lets
+us cut the degrees and discard all but a bounded number of lists.
 
-Sections~\ref{sec:dim}--\ref{sec:spec} address a difficulty with
-specialization. All components of largest dimension can escape to
-infinity even when a solution persists. We give a first-order
-condition selecting points on components of largest dimension. We
-then deform a selected point and the coefficients together. In
-Section~\ref{sec:linear} a semilinear description of the resulting
-codimensions completes the induction.
+The remaining polynomial systems still have arbitrary series
+coefficients. We deform these coefficients so that the orders
+governing their Presburger description become small or infinite.
+The danger is that all largest components can escape, even in the
+presence of a section (Example~\ref{ex:escape}). Sections~\ref{sec:dim}--\ref{sec:spec}
+give a first-order test marking a point on a largest component and
+deform that point along with the coefficients. This preserves enough
+dimension for the argument in Section~\ref{sec:linear}.
 
 The link between jets and discrepancies goes back to the work of Ein,
 Musta\c{t}\u{a} and Yasuda \cite{EMY}. In Section~\ref{sec:quot}
-we prove the two contact estimates needed for finite quotients, using
-fractional parameters determined by cyclic inertia.
-Section~\ref{sec:proof} first bounds the discrepancy and then compares
-different cyclic groups by a degeneration of the jet equations.
-Section~\ref{sec:more} treats small models and complete intersections.
+we prove the two contact estimates needed for finite quotients.
+Section~\ref{sec:proof} compares two sectors on the \emph{same}
+quotient. We approximate an earlier inertia element by powers of a
+later one. After this change only the persistent monomials of
+positive order deficit remain in the jet equations. A diagonal
+degeneration deletes the other terms without increasing codimension.
+Section~\ref{sec:more} gives the geometric applications.
 
 \section{Cylinders and their dimension}\label{sec:dim}
 
@@ -256,23 +310,18 @@ for which the residues \(\ac(z-z_0)\) with \(v(z-z_0)=j\) form an infinite set.
 These tests are definable. There are finitely many length-\(j\) prefixes by
 successive finiteness, so dimension is at most \(N-j\).
 
-For the reverse inequality suppose \(j<N\). Extend \(k\) to an algebraically closed field \(k'\) and
-choose such a prefix over \(k\) with a next coefficient \(u\) transcendental over
-\(k\). The image at this coefficient is infinite constructible. Include \(u\) in a
-transcendence basis of \(k'/k\), keep the other basis elements fixed and send
-\[
- u\ \longmapsto\ u+\sum_{a=1}^{N-j-1}d_a t^a,\qquad d_a\in k'.
-\]
-This gives a coefficient-field embedding into \(k'[[t]]\) reducing to the identity.
-Extend over the separable algebraic part by the unique simple-root lifts with the
-original residues, first on finite subextensions. Extend continuously to series
-fixing \(t\). The resulting endomorphism is an automorphism by successive
-approximation since it is the identity on every associated graded piece. It fixes
-\(k((t))\), the residue sort and the value group. At coefficient \(j+a\) the new
-value is \(d_a\) plus a term determined by earlier choices. Thus all tails above
-this generic coefficient occur. The generic coefficient contributes one dimension
-and its tails contribute \(N-j-1\). Thus the codimension is \(j\). For \(j=N\) this
-follows directly from finiteness.
+For the reverse inequality let \(j<N\) and fix such a prefix,
+represented by \(p\in O\). After elimination, substitute
+\(z=p+t^j(U+tW)\), with \(U\in k\) and \(W\in O\).
+For each nonzero test polynomial \(P\), the first nonzero coefficient
+of \(P(p+t^j U)\) as a series over \(k[U]\) is a nonzero polynomial
+in \(U\). Outside its roots, the order is constant and the angular
+component is this polynomial, independently of \(W\). The remaining
+residue tests therefore select a finite or cofinite subset of the
+line. Infinitely many next coefficients force the cofinite case,
+with every tail allowed. Thus the dimension is \(N-j\). For \(j=N\)
+it is zero by finiteness. The substitution computes dimension only,
+so it requires no section in the language.
 
 For \(h>1\) project off the last coordinate. Let \(B_j\) be the locus
 of nonempty fibers of codimension \(j\). The one-variable case makes
@@ -290,8 +339,11 @@ as parameters.
 
 \section{Detecting a point on a largest component}\label{sec:detect}
 
-A solution can lie exclusively on smaller components. The next lemma
-singles out points on components of maximal dimension.
+A solution can lie exclusively on smaller components. For \(G\)
+below we need only a sufficient condition that holds generically.
+In a one-variable fiber the free tails supply the fiber dimension.
+The issue is to lift the finite prefix as the base moves, so that
+these free dimensions and those of the base occur on one component.
 
 \begin{lemma}\label{lem:point}
 For each family in Lemma~\ref{lem:dim} there is a uniform first-order
@@ -424,9 +476,11 @@ prefix are regular in a finite root of \(u\).
 
 We may extend \(F\). A series with equal finite order generically and specially is
 a power of \(t\) times a unit of \(F[[u,t]]\), since all earlier coefficients
-vanish identically. Thus the branch forming \(Q\) gives Laurent series in \(t\)
-with coefficients regular in \(u\), specializing to the indicated \(Q\). Its
-discriminant is a power of \(t\) times a unit.
+vanish identically. For polynomials in the base variables the
+specialization is coefficientwise, with a common lower bound on the
+\(t\)-exponents. Inverting a denominator of unchanged order preserves
+this property. Thus the branch forming \(Q\) specializes to the indicated
+\(Q\), and its discriminant is a power of \(t\) times a unit.
 
 Multiplying the roots by a sufficiently large common power of \(t\) gives a monic
 Weierstrass polynomial over \(F[[u,t]]\), with all nonleading coefficients
@@ -525,9 +579,11 @@ We claim that the data are constant on a sufficiently long jet
 neighborhood of this generic base series. The point requiring care is
 a vanishing test. The base coordinates
 have independent tails, so a polynomial in them over the field of the external
-series cannot vanish unless identically zero. This follows by substituting
-independent fresh coefficients at a common high order, or by expanding the highest
-total degree in those coefficients.
+series cannot vanish unless identically zero. Indeed, choose an order
+at which the fresh coefficients of all the coordinates are independent
+over the other coefficients. In total degree \(m\) of a polynomial of
+degree \(m\) in these coordinates we recover its top form in the
+fresh coefficients, times a common power of \(t\).
 
 Consequently zero decisions in forming the generic square-free part are polynomial
 identities after clearing denominators, and nonzero denominators, degrees and
@@ -560,8 +616,10 @@ No restriction on the constants of \(X\) is imposed. These are closed cylinders.
 Lemma~\ref{lem:dim} and elimination there are finitely many polynomials
 \(D_\alpha(c)\) such that the graph of finite \(C_c\) is given, after finite
 residue choices, by Presburger conditions on \(M,C_c(M)\) and the finite orders
-\(v(D_\alpha(c))\), with zero diagnostics separately indicated. We call these
-\(D_\alpha\) the diagnostic polynomials. Their list is independent of \(M\).
+\(v(D_\alpha(c))\), with zero diagnostics separately indicated.
+Since no uniformizer is named, we can take the diagnostic polynomials
+\(D_\alpha\) in \(\Q[c]\), independently of \(M\). Extra diagnostics
+may have coefficients in the constant field.
 
 \begin{lemma}\label{lem:special}
 Let \(L_i\to\infty\) be positive integers. Given \(c_i,M_i\) with
@@ -595,7 +653,8 @@ integer input \(a'=C_{c_i}(M_i)\). Join its finite polynomial tests in \(\xi\) t
 the \(D_\alpha\) and any additional constant-field polynomials,
 writing the resulting list as \(H_\nu\). Elimination itself gives polynomials
 over the prime field since all varying coefficients are inputs. No
-constant for \(t\) occurs.
+constant for \(t\) occurs. In particular all \(H_\nu\) commute with
+the simultaneous change \(t\mapsto\mu t\).
 Pass to a subsequence with a fixed set of identically zero \(H_\nu(\xi_i)\).
 
 We use resolution of singularities and principalization in characteristic zero
@@ -710,35 +769,40 @@ codimension \(C(M)\) the \emph{cost} and define the \emph{gain}
 on nonempty cylinders. The gain at zero is zero.
 
 \begin{theorem}\label{thm:linear}
-Fix \(h\), a bound on the number of lists, and a positive DCC set \(I\) containing
-the \(b_{\ell}\). There is a constant \(K\) depending only on these data with the
-following property. Let \(A\ge0\) be real. Use either the test \(g(M)\ge A\) or the
-test \(g(M)>A\). If a threshold vector of finite cost satisfies the test, then
-there exists such a vector with
+Fix \(h\) and a DCC set \(I\subset\R_{>0}\). There is a constant
+\(K=K(h,I)\) with the following property over every algebraically
+closed field of characteristic zero. Take any finite number of lists
+of restricted series in \(h\) variables, weights \(b_\ell\in I\),
+\(A\ge0\) real and \(\triangleright\) either \(\ge\) or \(>\).
+If \(C(M)<\infty\) and \(g(M)\triangleright A\), there is an
+\(M'\le M\) coordinatewise with \(g(M')\triangleright A\) and
 \begin{equation}\label{eq:cost}
- C(M)\le K(1+A).
+ C(M')+\|M'\|_1\le K(1+A).
 \end{equation}
-The bound requires no restriction on the number of generators in each list or on
-their degrees modulo powers of \(t\). The constant works over all algebraically closed fields of
-characteristic zero.
+In particular the bound is independent of both the number of lists
+and the number and degrees of their generators.
 \end{theorem}
 
-\noindent\emph{Proof of Theorem~\ref{thm:linear}.} Write \(\triangleright\) for the
-chosen comparison. If \(h=0\), every finite cost is zero. If there are no lists,
-the only gain is zero at cost zero. We may therefore suppose \(I\ne\varnothing\)
-and argue by induction on \(h>0\). If the conclusion fails, choose a sequence of
-least successful costs \(e_i\) with \(e_i/(1+A_i)\to\infty\). Fix the comparison
-and the number \(r\) of lists along a subsequence. Choose among tests of least cost one with least sum of
-thresholds, denoted by \(M_i\). With \(b_{\min}=\min I>0\),
+\begin{proof}
+It suffices to bound the least successful cost, without a prescribed
+upper bound on the thresholds. Indeed, adding the constant generator
+\(t^{M_\ell}\) to list \(\ell\) restricts the finite tests exactly to
+the box below \(M\), leaving their costs there unchanged. At least cost
+\(e\), choose a successful vector \(T\) of least coordinate sum. If
+\(T\ne0\), decreasing any positive entry by one cannot increase the
+cost and must destroy success. Thus, with \(\mu=\min I\),
 \begin{equation}\label{eq:threshold}
- M_{i\ell}\le 1+(A_i+e_i)/b_{\min}.
+ \mu(\|T\|_1-1)\le A+e .
 \end{equation}
-Indeed decreasing a positive entry by one weakens the conditions and must fail the
-gain test, by the two minimalities. Its new cost is at most \(e_i\), so
-\(b_{i\ell}(M_{i\ell}-1)\le A_i+e_i\). Every sequence in a totally ordered DCC set
-has a nondecreasing subsequence, by the monotone subsequence theorem. Passing
-successively to subsequences, take the exponents componentwise nondecreasing. They
-need no upper bound.
+This will give~\eqref{eq:cost} after increasing the constant. If
+\(I=\varnothing\) there are no lists and only zero gain at cost zero.
+
+We argue by induction on \(h\), the cost being zero whenever finite
+for \(h=0\). Suppose the assertion on least costs fails for \(h>0\).
+Choose a sequence of systems with least successful costs \(e_i\)
+satisfying \(e_i/(1+A_i)\to\infty\), and
+write \(M_i\) for the minimizing vectors chosen as above. Fix the
+comparison along a subsequence. The number of lists may still vary.
 
 \subsection{The first free coefficient}\label{sec:freeze}
 
@@ -757,23 +821,24 @@ length-\((N-L)\) jets of \(W\). The cost in \(W\) is therefore
 \(h(N-L)-(hN-e)=e-hL\). A largest component in this slice projects to infinitely
 many constant coefficients in some coordinate, say \(W_1\).
 
-After a field extension, fix \(W_1\) at a series with algebraically
-independent coefficients over the data, including the prefix \(P\).
-This substitution still gives restricted series since it commutes
-with reduction modulo each power of \(t\). The codimension of the remaining fiber at \(M\) is exactly \(e-hL\). To check
-this, partition the \(W_1\)-line of series by fiber codimension at a common finite
-length. These sets are definable cylinders. At the fixed threshold one can
-replace every restricted series by its polynomial reduction modulo
-\(t^{1+\sum M_{\ell}}\) and use Lemma~\ref{lem:dim} on the fibers. The piece containing the generic projection
-of the indicated component has infinitely many constant terms. It is dense by
-Lemma~\ref{lem:dim}.
+At the chosen thresholds replace the series by polynomial reductions
+to sufficient precision. Projection of the indicated component need
+not be definable in the valued-field language. Instead partition the
+\(W_1\)-line of series by the codimension of the remaining fiber.
+These pieces are definable cylinders by Lemma~\ref{lem:dim}. At a
+common jet length \(n\) in \(W\), the component has dimension
+\(hn-(e-hL)\). Over the generic point of its projected closure, the
+fiber therefore has dimension at least \((h-1)n-(e-hL)\). The piece
+containing this point contains a dense open of the projection, so
+it has infinitely many constant terms. By Lemma~\ref{lem:dim} it is
+dense in the entire \(W_1\)-jet space. Its fiber codimension must
+then equal \(e-hL\), since a smaller one would lower the total cost.
 
-At a common length \(n\) in \(W\), the component has dimension \(hn-(e-hL)\) and
-its projection has dimension at most \(n\). The fiber dimension over the generic
-projection is therefore at least \((h-1)n-(e-hL)\). Thus the fiber codimension on
-this piece is at most \(e-hL\), and cannot be smaller since the piece is dense and
-the total codimension is \(e-hL\). A generic series belongs to this dense
-constructible piece. This proves the assertion.
+Fix \(W_1\) at a series with algebraically independent coefficients
+over the data, including \(P\), extending the field if necessary.
+It belongs to this dense constructible piece. Substitution gives
+restricted series in the remaining variables, since it commutes
+with every finite reduction.
 
 For every other threshold \(M'\) having finite cost \(e'\) in the frozen system,
 the original cost is at most \(hL+e'\) by the generic fiber dimension theorem. The
@@ -797,6 +862,36 @@ Restore the index \(i\) and divide~\eqref{eq:induct} by \(e_i\). Since \((1+A_i)
 \(L_i/e_i\) are bounded below by a positive constant for large \(i\). Thus
 \(L_i\to\infty\), \(A_i=o(L_i)\), \(e_i=O(L_i)\), and by~\eqref{eq:threshold} also
 \(M_{i\ell}=O(L_i)\).
+
+\subsection{Discarding short tests}\label{sec:short}
+
+Put \(q_i=1+\lfloor A_i\rfloor\), so \(q_i=o(L_i)\).
+Call a list long if \(M_{i\ell}\ge q_i\). If there are at least
+\((h+1)/\mu\) long lists, ask just for order \(q_i\) on these lists.
+Fixing the first \(q_i\) coefficients of any solution at \(M_i\)
+ensures all these conditions at cost at most \(hq_i\). The gain
+is at least \(q_i>A_i\), contradicting minimality for large \(i\).
+
+We can therefore fix the number of long lists along a subsequence.
+For \(q_i<L_i\) fix the common prefix of length \(q_i\) of the
+chosen component. Write \(X=P_{i,<q_i}+t^{q_i}Z\), using the
+truncation of \(P_i\). The short tests hold throughout this slice.
+Keep only the long lists in \(Z\), with their original thresholds
+and the new target
+\[
+ \widehat A_i=A_i+hq_i-
+       \sum_{\ell\ \mathrm{short}}b_{i\ell}M_{i\ell}.
+\]
+The cost at the retained thresholds is \(e_i-hq_i\), by the
+same slice dimension calculation. Any cheaper success lifts to
+a cheaper success in the original system by restoring the short
+tests. In particular \(\widehat A_i\ge0\), since otherwise zero
+thresholds would work. Also \(\widehat A_i\le A_i+hq_i=o(L_i)\).
+The component now has first varying order \(L_i-q_i\).
+Thus we may relabel these systems as before, preserving all the
+asymptotic estimates and least-cost minimality, with a fixed number
+\(r\) of lists. Pass to componentwise nondecreasing weights by the
+DCC and the monotone subsequence theorem, once for each list.
 
 \subsection{Reduction to a fixed polynomial format}\label{sec:format}
 
@@ -828,7 +923,7 @@ nonnegative integer coordinates \((n,M,a)\) has fiber at \(n_i\) equal to the gr
 of finite \(C_{c_i^0}(M)\). At \(M_i\) the gain for \(c_i^0\) still satisfies the
 test with the original exponents by~\eqref{eq:special} and~\eqref{eq:compare}.
 
-By semilinearity \cite{GS}, this set is a finite union of sets of the form
+By semilinearity \cite[Theorem~1.3]{GS}, this set is a finite union of sets of the form
 \[
  v_0+\N v_1+\cdots+\N v_s,\qquad v_j\in\N^{u+r+1},
 \]
@@ -853,7 +948,14 @@ We have obtained a successful test for \(c_i^0\) with cost and all thresholds
 \(o(L_i)\). By the congruence in~\eqref{eq:special} this test has exactly the same
 cost for the actual enlarged system. By~\eqref{eq:compare} it succeeds for the
 original one at cost \(o(L_i)\), contradicting \(e_i\ge hL_i\). This
-proves~\eqref{eq:cost}.\hfill\(\square\)
+proves~\eqref{eq:cost}.
+\end{proof}
+
+The linear order of growth is necessary. With generator \(X\)
+and weight two, both cost and gain equal the threshold. Even at
+\(A=0\) one cannot drop the dependence on \(h\). For \(h\ge1\)
+take one list \(X_1^{h+1},\ldots,X_h^{h+1}\) of weight one. The
+first strictly positive gain costs \(h\).
 
 \begin{example}[Dependence on the coefficient set]\label{ex:dcc}
 For the single generator \(X^2\) the cost of \(M\) is \(\lceil M/2\rceil\). Take
@@ -919,11 +1021,11 @@ lc pair,
 \begin{equation}\label{eq:lists}
  \sum_{\ell} b_{\ell}\,\ord_0(\text{list }\ell)\le d.
 \end{equation}
-Here the list order is the minimum of its generator orders. In the non-lc case
-if~\eqref{eq:lists} fails the blowup itself restricts to a negative prime with
-ambient log discrepancy at most \(d\). Thus in the remaining argument the number of
-lists is bounded by \(d/\min I\). The empty product is allowed, and a bound
-involving \(\min I\) is needed only when a list occurs.
+Here the list order is the minimum of its generator orders. Thus for
+lc pairs the number of lists and the least degree in each list are
+bounded by \(d/\min I\) when lists occur. We shall use this in the
+comparison of different groups. The computation bound itself will
+allow any number of lists, including zero.
 
 \subsection{From a sector to a prime}\label{sec:sector}
 
@@ -1051,10 +1153,11 @@ chosen point. Equivariance gives ordinary series
  U_j(t)=T^{-ra_j}y_j(s,z)
 \]
 because the powers of \(s\) have the prescribed congruence and are at least
-\(\ord_F y_j\). The pullback of every generator in list \(\ell\) is divisible by
-\(s^{rL_{\ell}(E)}\), so these series satisfy the required contacts. This
-calculation may use local analytic parameter neighborhoods for the rank computation
-on complex jets.
+\(\ord_F y_j\). In particular, truncation modulo \(t^N\) on the
+inputs determines the same truncation on the outputs. The pullback of every generator in list \(\ell\) is divisible by
+\(s^{rL_{\ell}(E)}\), so the resulting jets satisfy the required
+contacts. We may use local analytic parameter neighborhoods for
+this rank computation on complex jets.
 
 The differential in the series inputs \((V,z)\) is given by the matrix
 \[
@@ -1091,8 +1194,12 @@ germ is smooth by the Chevalley--Shephard--Todd theorem \cite{Ch,ST}, and the
 residual action has no divisorial inertia, since every divisorial inertia in the
 initial smooth linear presentation is generated by pseudoreflections.
 
-At a point in a larger orbit one uses its stabilizer. The calculations above then
-use the eigenparameters in the completion of the smooth germ. The volume form may
+At a point in a larger orbit one uses its stabilizer. The map from
+the stabilizer quotient to the full quotient is \'etale there. Indeed
+invariants of the product of the completed local rings along the
+orbit identify with stabilizer invariants of one factor. The above
+calculations use the resulting algebraic \'etale coordinates and
+their expansions in the completion of the smooth germ. The volume form may
 be chosen using the equivariant coordinates, and the generic points, rank
 calculations and valuations are on the original algebraic models. Pullbacks of
 divisors there are principal locally on the smooth cover.
@@ -1143,11 +1250,18 @@ therefore has \(g(M)\le R-m_x\). By~\eqref{eq:upper},
 \]
 The lower inequality uses \(M=0\), which has zero cost. The upper
 inequality uses \(m_x\ge0\), \(\gamma_{\ell}\ge0\) and \(a_j\le1\). Apply the weak test of
-Theorem~\ref{thm:linear} at \(A=R-m_x\). The number of lists is bounded
-by~\eqref{eq:lists}. We obtain equality at cost bounded solely by \(d,I\).
-Formula~\eqref{eq:sector} gives \(P\) with \(q a(P)\le m_x\), and \(A_X(P)\le
-d+C(M)\). Since \(m_x\le a(P)\le q a(P)\), this gives \(a(P)=m_x\) even at
-\(m_x=0\).
+Theorem~\ref{thm:linear} at \(A=R-m_x\) below the threshold vector
+of \(E\). We obtain equality at cost bounded solely by \(d,I\).
+Formula~\eqref{eq:sector} gives \(P\) with \(q a(P)\le m_x\)
+and \(A_X(P)\le d+C(M)\). Since \(m_x\le a(P)\le q a(P)\), we
+have \(a(P)=m_x\) even at \(m_x=0\). In fact both inequalities
+in~\eqref{eq:sector} must be equalities, since all \(b_\ell>0\).
+Consequently for \emph{each} computing \(E\) we can choose a bounded
+computing \(P\) with
+\[
+ L_\ell(P)\le qL_\ell(P)=\gamma_\ell+M_\ell\le L_\ell(E)
+ \qquad\text{for every list } \ell.
+\]
 
 In the smooth case the entire argument uses the single substitution \(y_j=tU_j\)
 with \(\gamma_{\ell}=0\). In particular
@@ -1158,7 +1272,7 @@ for an lc product. Here \(C\) counts jets of the unrestricted series \(U\). The
 first free coefficient in Section~\ref{sec:linear} can be in any one of these \(d\)
 series. The estimate applies in every fixed dimension.
 
-For a non-lc pair satisfying~\eqref{eq:lists}, use a negative \(E\) centered at the
+For a non-lc pair use a negative \(E\) centered at the
 point. Equation~\eqref{eq:upper} gives a finite test with \(g(M)>R\). If \(R<0\),
 zero thresholds in the factored lists already work. Otherwise \(0\le R\le d\), and
 the strict test in Theorem~\ref{thm:linear} works at bounded cost.
@@ -1167,9 +1281,7 @@ d+C(M)\). In both cases we may use
 \[
  D=d+K(1+d),
 \]
-with \(K\) as in Theorem~\ref{thm:linear} for \(h=d\) and the list bound
-in~\eqref{eq:lists}. This also covers the ordinary blowup when~\eqref{eq:lists}
-fails.
+with \(K=K(d,I)\) from Theorem~\ref{thm:linear}.
 
 Take any integer \(N>D/\min I\) for \(I\ne\varnothing\). At a prime of ambient
 discrepancy at most \(D\) centered at the point, two ideals congruent modulo
@@ -1181,50 +1293,51 @@ witness therefore transfers either way. If both products are lc, bounded computi
 primes on the two sides give both inequalities for the MLD. This proves the
 congruence assertion. For \(I=\varnothing\) it is vacuous.
 
-\subsection{The ascending chain condition with varying inertia}\label{sec:acc}
+\subsection{Perturbation with varying inertia}\label{sec:acc}
 
-For smooth germs the ambient discrepancy of a bounded computation
-and the list orders are integers. On lc pairs they are bounded by \(D\)
-and, for each list, \(D/\min I\), respectively. We may fix the number
-of lists by~\eqref{eq:lists}. In a strictly increasing sequence of
-nonnegative values, pass to a subsequence making these integers
-constant and the exponents componentwise nondecreasing. The resulting
-values are nonincreasing, a contradiction. For quotients we have the
-bounded integer \(A_X(E)-\sum_j a_j\) in~\eqref{eq:upper}. We must
-also compare the fractional terms.
+Suppose~\eqref{eq:perturb} fails. Take \(\eta_i\downarrow0\),
+\(0<\eta_i<1/2\), and counterexamples at levels \(s_i\in J\).
+Write \(m_i\) for the original value and \(\widetilde m_i\)
+for the value with all weights multiplied by \(1-\eta_i\). Thus
+\[
+ m_i<s_i,\qquad \widetilde m_i\ge s_i-\eta_i.
+\]
+The scaled pairs are lc, since a non-lc value is \(-\infty\).
+By~\eqref{eq:lists} applied to them the number of lists and their
+least degrees are bounded by \(2d/\min I\) when lists occur.
+Pass to a fixed number of lists and arrange both \(s_i\) and each
+original weight \(b_{i\ell}\) in nondecreasing order.
 
-Suppose that \(m_i\) is strictly increasing for a sequence of finite quotient
-germs. Discard any non-lc entry. We may replace each ideal by a subideal generated
-by at most \(d\) elements without changing its orders over the point. In fact on a
-log resolution the pulled-back generators generate the invertible transformed
-ideal. On the fiber, of dimension at most \(d-1\), \(d\) general linear
-combinations have no common zero after this fixed factor is removed. This follows
-by the incidence dimension bound since at each point the \(d\) vanishing conditions
-on the choices are independent. The transformed ideals agree near the fiber by
-properness, giving the stated orders. Pad by zero where necessary.
-
-By~\eqref{eq:lists} fix the number and types of lists, and arrange \(b_{i\ell}\)
-nondecreasing in \(i\).
-
-Use a bounded computing prime \(E_i\) and the data \(a_i,L_i\) of
-Section~\ref{sec:upper} at each index. By~\eqref{eq:lower} and~\eqref{eq:upper},
+By Section~\ref{sec:bounded} choose a prime \(E_i\) for the
+\emph{original} pair with \(A_{X_i}(E_i)\le D\) and \(a(E_i)<s_i\),
+using a negative witness if necessary. Take the data \(a_i,L_i\)
+of Section~\ref{sec:upper}. By~\eqref{eq:upper},
 \begin{equation}\label{eq:acc}
- c_i=c(a_i,L_i)=A_{X_i}(E_i)-\sum_h a_{ih},\quad
- m_i=\sum_h a_{ih}+c_i-\sum_{\ell} b_{i\ell}L_{i\ell}.
+ \begin{split}
+ c_i&=c(a_i,L_i)\le A_{X_i}(E_i)-\sum_h a_{ih},\\
+ \sum_h a_{ih}+c_i-\sum_{\ell} b_{i\ell}L_{i\ell}
+ &\le a(E_i)<s_i .
+ \end{split}
 \end{equation}
-The \(c_i\) are bounded integers, so take them constant. The \(L_{i\ell}\) are
-bounded by \(D/\min I\) when there are lists. Each present monomial \(y^\beta\) of
-a generator in list \(\ell\) has integral deficit
+Take the bounded integers \(c_i\) constant. The \(L_{i\ell}\) are
+bounded by \(2D/\min I\) by log canonicity of the scaled pairs.
+
+\paragraph{Persistent monomials.}
+For each list take the union of the supports of its generators.
+We will compare the monomials on these unions, so the numbers of
+generators can vary freely. Each present monomial \(y^\beta\) in
+list \(\ell\) has integral deficit
 \[
  D_{i\ell}(\beta)=L_{i\ell}-\beta\cdot a_i
 \]
-by the character identity. Take a diagonal subsequence with presence in each
-generator eventually fixed for every monomial and with the deficit of every persistent term constant from
-some index onward. This is possible since \(L_{i\ell}\)
-is bounded and \(0<a_{ih}\le1\), so for fixed \(\beta\) the integral deficits range
+by the character identity. Take a diagonal subsequence on which
+presence in each list stabilizes for every monomial and the deficit of
+each eventually present term is eventually constant. Indeed for
+fixed \(\beta\) the boundedness of \(L_{i\ell}\) and \(0<a_{ih}\le1\)
+imply that the integral deficits range
 over a finite set.
 
-For each generator let \(S\) be its \emph{persistent support}, the exponents
+For each list let \(S\) be its \emph{persistent support}, the exponents
 eventually present. Among \(S\), the set \(P\) with positive limiting deficit is
 finite. Otherwise Dickson's lemma gives a chain \(\beta^{(1)}<\beta^{(2)}<\cdots\)
 in the product order. Along it limiting positive integers decrease strictly, since
@@ -1238,11 +1351,11 @@ simultaneous conclusions at each sufficiently late index.
 \item Every vector of \(S\setminus P\) has nonpositive deficit, even if absent at this index.
 \end{enumerate}
 
-This holds for all the finitely many generators. Each boundary list has some
-persistent term by~\eqref{eq:lists}. The same holds in the union of generators for
-a nonunit ideal list by its order at the ordinary blowup. Indeed a term of total
-degree at most \(d/\min I\) occurs at every index. Only finitely many such terms
-and generators are possible, and their presence has stabilized.
+These assertions hold simultaneously for all lists. Each list
+has some persistent term, since at every index there is a term of
+degree at most \(2d/\min I\), and presence has stabilized in that finite box.
+
+\paragraph{Approximating by powers of inertia.}
 
 Let \(H_i\) be the cyclic group generated by \(a_i\bmod\Z^d\) in the compact torus.
 The nonempty closed subsets of a compact metric space form a compact space in the
@@ -1275,9 +1388,10 @@ expression for \(D_{i\ell}\) makes sense even for an absent term at \(i\).
 Only finitely many monomials can have positive new deficit, since the coordinates
 of \(\alpha_j\) are bounded below by a positive constant for this fixed \(i\).
 Nonpersistent members of that finite set are absent eventually. Therefore exactly
-the terms of \(P\) in each generator have positive new deficits and these agree
+the terms of \(P\) in each list have positive new deficits and these agree
 with their original deficits at \(j\).
 
+\paragraph{Degenerating the rows.}
 We now compare two systems at the \emph{same} index \(j\), keeping all coefficients
 of the generators fixed. At a common sufficiently large jet length, for a generator
 with coefficients \(f_\beta\) the original equations are, for positive integers
@@ -1308,21 +1422,62 @@ largest component after the invertible change over the punctured line has closur
 meeting the zero fiber at the origin. Cutting by \(\lambda=0\) loses at most one
 dimension there, giving \(c(\alpha_j,L'_j)\le c_j=c_i\).
 
-By~\eqref{eq:lower}, monotonicity of the exponents and positivity of \(L'_j\),
+Apply~\eqref{eq:lower} to the scaled pair at \(j\), with \(j>i\).
+By positivity of \(L'_j\) and monotonicity of the original weights,
 \[
 \begin{aligned}
- m_j &\le \sum_h\alpha_{jh}+c(\alpha_j,L'_j)-\sum_\ell b_{j\ell}L'_{j\ell}\\
- &\le \sum_h\alpha_{jh}+c_i-\sum_\ell b_{i\ell}L'_{j\ell}.
+ s_i-\eta_j &\le \widetilde m_j\\
+ &\le \sum_h\alpha_{jh}+c_i
+       -(1-\eta_j)\sum_\ell b_{i\ell}L'_{j\ell}.
 \end{aligned}
 \]
-Taking the upper limit with \(i\) fixed gives
+Letting \(j\to\infty\) with \(i\) fixed contradicts~\eqref{eq:acc}.
+With empty lists the comparison uses only subgroup approximation.
+This proves~\eqref{eq:perturb}.
+
+If the finite values \(m_i\) were strictly increasing, they would form
+a DCC set \(J\). They are bounded above by \(d\) by the blowup on the
+cover. For large \(i\), decreasing the weights gives a value at least
+\(m_i\ge m_{i+1}-\eta\). Applying~\eqref{eq:perturb} at \(s=m_{i+1}\)
+gives \(m_i\ge m_{i+1}\). This proves ACC and completes the proof of
+Theorem~\ref{thm:main}.\hfill\(\square\)
+
+\subsection{Thresholds at a closed point}
+
+We use the pointwise threshold of Birkar and Shokurov
+\cite[Definition~1.4 and Conjecture~1.7]{BS}, allowing ideal factors.
+For smooth threefolds see also \cite[Theorem~1.2]{Kaw} for the
+formulation by equality at a fixed level. For terminal threefolds
+and a fixed level at least one, ACC for mixed thresholds with
+ideal factors is proved in \cite[Theorem~D.3]{HLL}.
+
+\begin{corollary}\label{cor:thresholds}
+In Theorem~\ref{thm:main} let \(s\) vary in a fixed DCC set
+\(J\subset\R_{\ge0}\), with \(m_x\ge s\). Let \(H\) be effective
+and \(\mathfrak b\) an ideal product, with coefficients and
+exponents in \(I\). Then the finite thresholds
 \[
- \limsup_{j\to\infty}m_j
- \le \sum_h a_{ih}+c_i-\sum_\ell b_{i\ell}L_{i\ell}=m_i
+ \sup\{t\ge0:\mld_x(X,B+tH,\mathfrak a\mathfrak b^t)\ge s\}
 \]
-by~\eqref{eq:acc}.
-This contradicts \(m_{i+1}>m_i\). With empty lists the same comparison uses only
-the subgroup approximation. This proves Theorem~\ref{thm:main}.\hfill\(\square\)
+satisfy ACC.
+\end{corollary}
+
+\begin{proof}
+If thresholds \(t_i\) increase strictly, discard any initial zero
+and choose \(t_i<u_i<\min\{t_{i+1},(1+1/i)t_i\}\).
+The data at \(u_i\) have weights in one positive DCC set.
+Indeed products \(u_i b\) with \(b\in I\) and their sums with
+elements of \(I\) have this property by successive nondecreasing
+subsequences. Use~\eqref{eq:perturb} for the union of these sets
+with \(I\). Then \((1-\eta)u_i<t_i\) eventually. Scaling all weights
+at \(u_i\) gives a value at least \(s_i\) by monotonicity.
+Thus the unscaled value at \(u_i\) is at
+least \(s_i\), a contradiction.
+\end{proof}
+
+Equality at the threshold is unnecessary. For a smooth coordinate
+hyperplane in dimension \(d\ge2\) and level zero, the threshold is
+one and the value there is \(d-1\) by the normal crossings calculation.
 
 \section{Further singular classes}\label{sec:more}
 
@@ -1330,23 +1485,35 @@ the subgroup approximation. This proves Theorem~\ref{thm:main}.\hfill\(\square\)
 
 \begin{corollary}\label{cor:small}
 Let \(X\) be normal and admit a proper small birational morphism from a variety
-with finite quotient singularities. With \(d,I\) as in Theorem~\ref{thm:main} and
-\(K_X+B\) real Cartier, the values \(m_x\) satisfy ACC. If \(X\) is
-\(\Q\)-Gorenstein, all conclusions of Theorem~\ref{thm:main} hold. In particular
-they hold on \(\Q\)-Gorenstein toric germs for every such boundary and every
-allowed ideal product, without torus invariance. In the toric case as
-well, \(K_X+B\) must be real Cartier.
+with finite quotient singularities. For \(d,I,B,\mathfrak a\)
+as in Theorem~\ref{thm:main}, with \(K_X+B\) real Cartier, the
+values \(m_x\) satisfy ACC and the ideal-adic constancy is uniform.
+More generally~\eqref{eq:perturb} holds if \(B=B_0+B_1\) with
+\(B_i\ge0\) and \(B_1\) real Cartier, scaling only \(B_1\) and
+the ideal exponents. Corollary~\ref{cor:thresholds} holds for real
+Cartier directions \(H\).
+If \(K_X\) is \(\Q\)-Cartier, all conclusions of
+Theorem~\ref{thm:main} hold. In particular this applies to toric
+germs under the respective Cartier hypotheses, without torus
+invariance of the boundary or the ideals.
 \end{corollary}
 
 \begin{proof}
 Let \(f\colon V\to X\) be the morphism, with no exceptional divisors, \(B_V\) the
 strict transform. Then \(K_V+B_V=f^*(K_X+B)\) by equality off a subset of
 codimension at least two. Pull the ideals back. All log discrepancies of the pairs
-agree. Ambient discrepancies agree as well when \(K_X\) is \(\Q\)-Cartier. In the
-lc case choose a computing divisor on \(X\) and let \(Z\) be the closure of its
-center on \(V\). This lies in the fiber over \(x\). The MLD at the generic point of
-\(Z\) is precisely \(m_x\), since every competing divisor there also has center
-\(x\) below.
+agree. Ambient discrepancies agree as well when \(K_X\) is
+\(\Q\)-Cartier. By properness the primes centered at \(x\) are
+exactly those with center contained in the fiber on \(V\). Thus
+\begin{equation}\label{eq:fiber}
+ m_x=\inf_{Z\subseteq f^{-1}(x)}
+ \mld_{\eta_Z}(V,B_V,\mathfrak a\OO_V),
+\end{equation}
+where \(Z\) runs over nonempty irreducible closed subsets, and
+the subscript denotes the generic point. In the lc case the
+center of a computing prime realizes the infimum. In the non-lc
+case the center of a negative witness gives a negative value,
+hence \(-\infty\) by the reduction below.
 
 To reduce to closed points, work near the generic point of \(Z\). Choose regular
 functions whose restrictions give a separating transcendence basis on \(Z\). Pass
@@ -1368,7 +1535,10 @@ strata. Discrepancies are unchanged, as seen by wedging relative top forms with 
 differentials of the chosen functions. The components above \(Z\) dominating it
 give the components over the new closed point. After field extension they split
 without ramification and the geometric points are conjugate. The normal crossings
-minimum therefore gives the same value at each geometric lift.
+calculation therefore gives the same value at each geometric lift,
+including the negative case. Indeed a negative component meeting
+the fiber over \(\eta_Z\) still meets it after this base change,
+and conversely. The transverse dimension is at least two.
 
 Conversely, a bounded computing prime there and a proper model
 carrying it are defined over some finite extension, since their
@@ -1380,14 +1550,22 @@ calculation. Thus a bounded computation returns to \(X\) when ambient discrepanc
 are defined. The ground fields after algebraic closure are abstractly isomorphic to
 \(\C\) by transcendence degree. There are only the dimensions \(2,\ldots,d\) to
 consider. Take the maximum of their bounds. ACC is preserved under this finite
-union.
+union, since each finite value in~\eqref{eq:fiber} on the left is
+attained on the right.
 
-The single possible non-lc value \(-\infty\) does not affect ACC.
-When \(K_X\) is \(\Q\)-Cartier and the pair is non-lc, a negative divisor
-centered at \(x\) has center in the fiber. At
-a general closed point of that center the pair on \(V\) is non-lc. A bounded
-negative witness there works downstairs. Congruence then follows as in
-Section~\ref{sec:bounded}. This proves the claim for small models.
+For congruent ideals the extensions at each geometric lift are
+congruent at the same level, because \(\mm_x\) maps into the new
+maximal ideal. Apply constancy to each term of~\eqref{eq:fiber}.
+This uses only the Cartier hypothesis on \(K_X+B\).
+For the perturbation, take the minimum of the constants in the
+transverse dimensions. The scaled pair pulls back crepantly since
+\(B_1\) is real Cartier. On each transverse quotient we can further
+decrease the whole boundary to \((1-\eta)B_V\), preserving the
+lower bound. Apply~\eqref{eq:perturb} there to the original total
+boundary and take the infimum. There is no DCC requirement on the
+separate summands. The threshold proof now applies with
+\(B_1=u_i H\). If \(K_X\) is \(\Q\)-Cartier, take \(B_1=B\).
+A bounded negative witness returns just as in the lc case.
 
 For a toric germ, triangulate the fan using only existing rays, for example by a
 compatible pulling triangulation in a fixed ordering. The resulting refinement is
@@ -1419,116 +1597,296 @@ and two. Choosing a small model cannot supply a well-defined
 discrepancy for this boundary on the base.
 \end{example}
 
+\subsection{Finite determination by jets}\label{sec:jets}
+
+Here \(X\) may be any reduced complex scheme of finite type of pure
+dimension \(d\ge1\). Each ideal is required to be nonzero on every
+irreducible component. Write \(m_x^{\rm MJ}\) for the Mather--Jacobian
+minimal log discrepancy with the given ideal product. On a resolution
+\(f\colon Y\to X\) the ambient log discrepancy used here is
+\[
+ 1+\ord_E\operatorname{Fitt}_0(\Omega_{Y/X})
+   -\ord_E\operatorname{Fitt}_d(\Omega_X).
+\]
+In dimension one replace negative infima by \(-\infty\) as in
+\cite[Definition~2.3]{Ish}. For normal local complete intersections
+this discrepancy agrees with the usual one
+\cite[Corollary~3.5]{dFD}.
+
+For \(T\ge1\) and \(0\le u_\ell\le T\) integral, let \(Z(T,u)\)
+denote the locus of jets \(\operatorname{Spec}\C[t]/(t^T)\to X\)
+based at \(x\) on which the image of each \(\mathfrak a_\ell\)
+lies in \((t^{u_\ell})\). Put
+\[
+ S(T,u)=dT-\dim Z(T,u)-b\cdot u
+\]
+with value \(+\infty\) for an empty locus. With no lists this is
+Ishii's \(s_{T-1}(X,x)\).
+
+\begin{theorem}\label{thm:jets}
+Fix \(d\ge1\) and \(I\subset\R_{>0}\) satisfying DCC.
+Assume \(b_\ell\in I\) for every ideal factor. Then
+\(m_x^{\rm MJ}=\inf_{T,u}S(T,u)\). For either comparison \(<\) or
+\(\le\) with a real level \(\delta\le d\), any successful test can
+be replaced by one with no larger \(T\) or \(u_\ell\) and with
+\[
+  T+\|u\|_1\le H(d,I)(1+\max\{0,-\delta\}).
+\]
+In particular a uniformly bounded length realizes the minimum if
+nonnegative, and detects negativity otherwise. The values
+\(m_x^{\rm MJ}\) satisfy ACC and are uniformly constant under
+ideal-adic perturbations with fixed exponents.
+Estimate~\eqref{eq:perturb} also holds for these values, with
+only the ideal exponents scaled. For finite \(I\) the set of
+values is finite.
+\end{theorem}
+
+\begin{proof}
+Embed the germ in a smooth \(V\) of dimension \(n\), minimally except
+that we use \(n=2\) for a smooth curve. Eliminate independent linear
+equations in any initial smooth embedding to obtain the minimal one.
+Write \(J\) for the defining ideal, \(c=n-d\), and
+\(\widetilde{\mathfrak a}_\ell\) for the inverse images of the ideals.
+Inversion of adjunction for Jacobian discrepancies
+\cite[Theorem~4.10 and Remark~4.12]{dFD} gives
+\[
+ m_x^{\rm MJ}=\mld_x\left(V,J^c
+            \prod_\ell\widetilde{\mathfrak a}_\ell^{b_\ell}\right).
+\]
+Omit \(J^c\) when \(c=0\). For curves the positive codimension
+ensures that the negative case on the right is \(-\infty\).
+For normal local complete intersections of dimension at least two
+one can use \cite[Corollary~3.2]{EM} directly.
+
+Use the smooth substitution of Section~\ref{sec:bounded} in \(V\).
+The cost at thresholds \((T,u)\) for \(J\) and the inverse images is
+\[
+ C(T,u)=n(T-1)-\dim Z(T,u),\qquad
+ n-g(T,u)=S(T,u).
+\]
+Indeed the constant term of the ambient jet is fixed and the next
+\(T-1\) coefficients in each parameter are free before testing.
+For \(c=0\) the first threshold carries weight zero and imposes
+no condition. Conversely any finite simultaneous test \((v,u)\)
+can be replaced by \((T,u)\) with
+\(T=\max(\{1,v\}\cup\{u_\ell\}_\ell)\) without increasing \(n-g\).
+Every inverse image ideal contains \(J\), and \(J\) vanishes at
+\(x\), so the cost stays the same. For \(c=0\) take \(v=0\).
+The smooth formula gives the claimed infimum in the lc case.
+For a non-lc product, primes with discrepancies tending to
+\(-\infty\) give tests with \(n-g\) tending to \(-\infty\)
+by~\eqref{eq:upper}.
+
+If \(n\le 2d\), apply Theorem~\ref{thm:linear} to a successful test
+with target \(A=n-\delta\), adjoining the positive integers through
+\(d\) to \(I\). In codimension zero apply it to the ideal lists alone.
+The resulting thresholds are coordinatewise no larger. Raising the
+first one to their maximum or one as above proves the asserted bound.
+
+If \(n>2d\), minimality gives \(J\subset\mm_{V,x}^2\). Set
+\(q=1+\lfloor\max\{0,-\delta\}/(n-2d)\rfloor\).
+All ambient jets of length \(2q\) vanishing modulo \(t^q\)
+lie on \(X\). They give
+\[
+ S(2q,0)\le q(2d-n)<\delta .
+\]
+Keep the original test if it was shorter. This proves the length
+bound in all cases. At that length minimize \(\|u\|_1\) among
+successful subvectors. If \(u\ne0\), decreasing a positive entry
+gives a value at least \(\delta\) and cannot decrease the jet
+dimension. Hence
+\[
+ (\min I)(\|u\|_1-1)\le dT-\delta .
+\]
+This gives the simultaneous bound.
+
+A finite nonnegative infimum is attained by the smooth computation
+above, and we may apply the bound at that level, which is at most
+\(S(1,0)=d\). For a negative value use strict comparison with zero.
+The jets involved depend only on \(\OO_{X,x}/\mm_x^H\) and the images
+of the ideals there, taking \(H=H(d,I)\) integral. This proves
+constancy, even between germs of the same dimension with isomorphic
+truncated local \(\C\)-algebras and matching ideals and exponents.
+
+The same bound gives a direct proof of ACC. Each finite value
+is an integer at most \(dH\) minus a sum of at most \(H\) members
+of \(I\), allowing repetitions. The sums form a DCC set by
+padding with zeros and passing to nondecreasing subsequences.
+In particular there are only finitely many nonnegative values for
+finite \(I\).
+
+For~\eqref{eq:perturb}, if \(m_x^{\rm MJ}<s\) take a bounded
+test as above realizing the value or detecting negativity.
+The positive gaps \(s-S(T,u)\) for these tests form a DCC set
+by the same argument, so if any occur they have a positive
+minimum \(\epsilon\). If the scaled value is at least \(s-\eta\)
+with \(0<\eta<1/2\), then
+\[
+ s-\eta\le S(T,u)+\eta b\cdot u,\qquad b\cdot u\le 2(dH+1).
+\]
+Choosing \(\eta(1+2(dH+1))<\epsilon\) gives a contradiction.
+\end{proof}
+
+With no ideals this proves \(C_d\) and \(C_{d,\delta}\) of
+\cite{Ish} over \(\C\). Linear growth for negative levels is
+necessary in general. The union of the coordinate \(d\)-planes
+in \(\A^{2d+1}\) at zero has \(S(2,0)=-1\) and hence infimum
+\(-\infty\), while \(S(T,0)\ge dT-(2d+1)(T-1)\).
+
+\begin{example}[Changing the ambient germ]\label{ex:truncation}
+Theorem~\ref{thm:main} fixes the germ in the congruence assertion.
+No uniform truncation of the local ring determines the ordinary
+MLD even among cyclic quotient surfaces of embedding dimension four.
+Let \(r=2k+1\), \(k\ge3\), and take the origin of
+\(\A^2/\frac1r(1,-2)\). Its invariant ring is generated by
+\[
+ U=x^r,\quad V=x^2y,\quad W=xy^{k+1},\quad Z=y^r
+\]
+with relations
+\[
+ UW=V^{k+1},\qquad UZ=V^kW,\qquad VZ=W^2 .
+\]
+Indeed consecutive exponent vectors have determinant \(r\), so
+each consecutive pair is a basis of the invariant lattice on its
+cone. The relations reduce every monomial to one on a consecutive
+pair, first removing products \(UW,UZ\) and then \(VZ\). The
+remaining monomials have distinct images, counting common rays
+only once. Thus modulo the \(N\)-th power of the maximal ideal the
+presentation is independent of \(k\ge N\).
+
+With no boundary or ideals, Propositions~\ref{prop:sector}
+and~\ref{prop:prime} give the least sum of positive representatives.
+For \(1\le j<r\) this sum is \(1-j/r\) if \(j\le k\) and \(2-j/r\)
+otherwise. The identity gives two. Thus \(m_x=(k+1)/(2k+1)\).
+
+In contrast \(m_x^{\rm MJ}=0\) throughout. We have \(S(2,0)=0\).
+To bound the dimension at every length \(T\), keep just the first
+and last relations and give \(U,V,W,Z\) weights \(1,1,2,1\).
+Scaling and retaining the lowest weights gives \(UW=VZ=0\).
+As in Section~\ref{sec:acc}, dimension cannot drop at this limit,
+since every component of the original based jets for the two
+relations contains the origin by scaling \(t\). For a product to
+vanish modulo \(t^T\) the two orders, capped at \(T\), must sum to
+at least \(T\). Each disjoint pair therefore contributes at most
+\(T\) dimensions. Thus \(S(T,0)\ge0\) for all \(T\).
+\end{example}
+
 \subsection{Local complete intersections}\label{sec:lci}
 
 \begin{corollary}\label{cor:lci}
 For normal complex local complete intersection germs of fixed dimension \(d\ge2\),
 closed-point MLDs of products of ideals with exponents in a fixed positive DCC set
-satisfy ACC. The same holds with sums of effective Cartier divisors having
-coefficients in the set. The level of ideal-adic constancy for the products can be
-chosen in terms of \(d,I\). For isolated singularities in dimension at least four,
-the boundary may be any effective divisor with coefficients in \(I\). On each fixed
-normal klt local complete intersection germ there is also a bound for the intrinsic
-ambient discrepancy of a computing prime or a negative witness. This bound may
-depend on the germ and \(I\).
+satisfy ACC, and the level of ideal-adic constancy depends only on
+\(d,I\). Estimate~\eqref{eq:perturb} and
+Corollary~\ref{cor:thresholds} hold as well. In these assertions
+one may include sums of effective Cartier divisors with coefficients
+in \(I\). If the singular locus has codimension at least four,
+arbitrary effective divisors with coefficients in \(I\) are allowed.
+
+In the same boundary classes, the ambient log discrepancy on \(X\)
+of some computing prime or negative witness is bounded in terms
+of \(I\) and the family if the germs belong to the fibers of a fixed
+flat separated morphism of finite type over a complex variety with
+normal local complete intersection fibers. This includes each
+fixed such germ.
 \end{corollary}
 
 \begin{proof}
-Embed the germ minimally in a smooth germ \(V\) of dimension \(n\), with defining
-ideal \(J\subset\mm^2\) when \(n>d\). One obtains this embedding by eliminating the
-independent linear equations in an initial smooth embedding. By precise inversion
-of adjunction for local complete intersections \cite[Corollary~3.2]{EM}, for ideals
-\(\mathfrak a_{\ell}\) and their inverse images \(\widetilde{\mathfrak a}_{\ell}\),
-\[
- m_x\left(X,\prod_\ell\mathfrak a_{\ell}^{b_{\ell}}\right)
- =
- m_x\left(V,J^{\,n-d}
- \prod_\ell\widetilde{\mathfrak a}_{\ell}^{b_{\ell}}\right).
-\]
-Omit \(J\) in codimension zero. For a nonnegative value the ordinary blowup of
-\(V\) at \(x\) gives
-\[
- 0\le n-(n-d)\ord_x J-\sum_{\ell} b_{\ell}\ord_x\widetilde{\mathfrak a}_{\ell}
- \le n-2(n-d)
-\]
-when \(n>d\). Thus \(n\le2d\). Apply Theorem~\ref{thm:main} in the finitely many
-ambient dimensions, adjoining the positive integers through \(d\) to the
-coefficient set. If \(n>2d\) every value is \(-\infty\). Congruence lifts to the
-inverse-image ideals with the same exponent of the point ideal, because the inverse
-image of \(\mm_{X,x}^N\) is \(J+\mm_{V,x}^N\). Effective Cartier divisors are
-principal locally. This proves both assertions, in particular for normal hypersurfaces.
+The first assertions follow from Theorem~\ref{thm:jets} and the
+proof of Corollary~\ref{cor:thresholds}, since effective Cartier
+divisors are locally principal. Under the codimension
+hypothesis every local ring is factorial. Indeed all localizations of
+dimension at most three are regular, and the assertion follows by
+parafactoriality \cite[Expos\'e~XI, Th\'eor\`eme~3.13 and Corollaire~3.14]{SGA}.
+Equivalently, induct on local dimension. The punctured spectrum is
+locally factorial by induction and has trivial Picard group in
+dimension at least four. Hence every Weil divisor is principal by
+normality.
 
-For an isolated singularity of dimension at least four, the punctured
-spectrum is regular and its Picard group is trivial by Grothendieck's
-parafactoriality theorem \cite[Expos\'e~XI, Th\'eor\`eme~3.13]{SGA}.
-Every Weil divisor is principal there and hence on the normal local
-scheme, since the omitted point has codimension at least two.
+For the intrinsic bound we recall a fact about the families in
+the statement. Work near points of relative dimension \(d\), where
+the fibers are pure of dimension \(d\ge2\). Mark a point on the
+fiber by base change to the total space, with its diagonal section. For any finite set of
+ideal sheaves nonzero on every fiber component one can stratify
+the parameter space so that the ideals and the section admit
+simultaneous log resolutions on the strata, with bounded ambient
+discrepancies on the resolution components.
 
-Now fix a klt germ \((X,x)\) and a prime \(F\) over \(x\). The empty
-product is immediate. Otherwise \(F\) either witnesses negativity or
-bounds the number of nonunit factors by \(A_X(F)/\min I\), since each
-has order at least one at \(F\). In the latter case enlarge each ideal
-by \(\mm_x^N\) at the uniform congruence level. The MLD is unchanged.
-These ideals form a family of finite type. If
-\(s=\dim_\C(\OO_{X,x}/\mm_x^N)\), choose lifts of a basis. At most
-\(s\) linear combinations of the lifts, together with generators of
-\(\mm_x^N\), generate each enlarged ideal.
+Indeed resolve the generic fiber over each irreducible base,
+principalizing the ideals and the section. Spread the projective
+birational morphism out over a smooth dense open. Shrink so that
+the resolved space and all intersections in its normal crossings
+divisor are smooth over the base, the isomorphism loci are dense
+in each fiber on both sides, and the exceptional loci and
+transforms of the ideals are covered by the same divisors with
+the prescribed ideal equalities. These conditions hold after
+shrinking by generic smoothness and constructibility. The
+relative dualizing sheaf downstairs is invertible and commutes
+with base change by local complete intersection adjunction.
+The relative canonical divisor formula on the generic fiber
+therefore spreads out too, after discarding vertical components.
+Splitting a divisor on a fiber preserves its coefficient. Noetherian
+induction gives the assertion.
 
-There is a finite stratification with simultaneous resolutions of the enlarged
-ideals and the point on the fixed germ. Indeed first resolve the fixed variety and
-point, then principalize the families over each irreducible parameter space's
-function field with normal crossings relative to the existing divisors. Spread out
-the finite sequence over a smooth dense open, shrinking for relative smoothness of
-the centers and all relevant intersections, and for the ideal equalities and
-divisor multiplicities.
+First resolve the section alone. On a non-lc ambient germ a
+negative witness for the empty product has \(A_X(E)<0\) and works
+for every product. On an lc ambient germ any component \(F\)
+over the point either witnesses negativity or bounds the number
+of nonunit factors by \(A_X(F)/\min I\) for a nonempty product.
+Thus the number of factors still to consider is uniformly bounded.
+Replace each ideal by its sum with \(\mm_x^N\) at the uniform
+congruence level. The value is unchanged. These enlarged ideals
+occur in a family of finite type. Indeed, on finitely many affine
+charts embedded in relative affine spaces, use differences of
+the coordinates from their values at the marked point. Monomials
+of degree less than \(N\) in the differences span the truncated
+local ring. Use as many arbitrary linear combinations as there
+are monomials and adjoin all degree \(N\) monomials.
 
-One may work on a fixed affine neighborhood of the point. These conditions persist
-after shrinking by generic smoothness and constructibility of images of failure
-loci. Blowups in smooth relative centers commute with these fiber restrictions in
-relative local coordinates. Noetherian induction gives the stratification and a
-bound on the ambient discrepancies of its resolution components, since the initial
-canonical divisor data are fixed and the same finite blowup formulas apply after
-splitting components.
-
-The enlarged ideals are units off the point, so on a klt ambient germ any negative
-component is over the point. In the lc case a resolution component there computes
-by the normal crossings minimum. Write \(a^+(E)\) for the discrepancy after
+Apply the stratification to these lists. The enlarged ideals
+are units off the point, so on an lc ambient germ any negative
+component is over the point. In the lc case a component over the
+point computes by the normal crossings minimum. Write \(a^+(E)\)
+for the log discrepancy after
 enlargement. By containment, \(a(E)\le a^+(E)\), so a negative witness transfers to
 the original product. In the lc case a computing component for the enlarged product
 satisfies
 \[
  m_x\le a(E)\le a^+(E)=m_x .
 \]
-The bound obtained from the strata and \(A_X(F)\) is intrinsic to the fixed germ.
-The inversion identity alone gives a computing prime on the embedding space \(V\).
+Thus the discrepancy bound is intrinsic to the fibers. Inversion
+of adjunction alone supplies a prime on the embedding space.
 \end{proof}
 
-\subsection{Scope and open cases}
+\subsection{Scope}
 
 Even the empty smooth pair has \(m_x=d\), so a discrepancy bound
 must depend on dimension. On a nonfactorial local complete
 intersection, clearing unrelated Cartier indices can produce exponents
 tending to zero. Our reduction to ideals does not cover such a set.
 
-The arguments here do not cover arbitrary singular klt germs
-outside the quotient, small-model and local complete intersection
-classes. Bounding the canonical index alone supplies no smooth
-cover of the kind used in Section~\ref{sec:quot}. We also leave the
-general positive-characteristic case untreated. The proof uses
-characteristic-zero resolution, relative elimination, separable
-root lifting and tame inertia.
+The jet formula concerns Mather--Jacobian discrepancies. Outside
+the local complete intersection case these can differ from ordinary
+log discrepancies. The arguments do not give the general result
+for ordinary discrepancies on singular klt germs. In particular,
+a bound on the canonical index supplies no smooth cover of the kind
+used in Section~\ref{sec:quot}. The proof uses characteristic-zero
+resolution, relative elimination, separable root lifting and tame
+inertia.
 
 \clearpage
 \phantomsection
 \addcontentsline{toc}{section}{Formalization}
 \section*{Formalization}
 
-Fix a dimension \(d\) and a DCC set \(I\) of positive real weights.
-For a fixed number of lists of separate generators \(t^a X^v\),
-the Lean~4 companion \texttt{Contacts} proves the weak and strict
-linear cost bounds. The cost is the minimum sum of coordinate orders. Terms of a single
-polynomial can cancel, so this result does not give
-Theorem~\ref{thm:linear} for restricted series.
+The separate Lean~4 development \texttt{Contacts} proves a
+fixed-list version of the weak and strict linear cost bounds for
+separate monomial generators \(t^a X^v\), with positive DCC
+weights. The cost there is the minimum sum of coordinate orders.
+This model does not include cancellation of terms within one
+generator. The uniformity in the number of lists and the strengthened
+threshold conclusion in Theorem~\ref{thm:linear} are proved here
+on paper.
 
 For positive vectors \(w\in\Z^d+\Z g\), the companion proves ACC for
 the real infima of the scores
@@ -1544,10 +1902,10 @@ of that order. The cutoff result assumes equality of truncated orders
 at every such positive vector.
 
 The general reductions take the geometric comparisons as hypotheses.
-The proofs of component selection, specialization, the correspondence
-with divisors, and the passage to small models and complete intersections
-remain in the paper. Neither Theorem~\ref{thm:main} nor
-Theorem~\ref{thm:linear} is formalized in full.
+Component selection, specialization, comparison with divisors and
+the geometric applications remain in the paper, as do the
+perturbation and finite determination results. None of
+Theorems~\ref{thm:main}--\ref{thm:jets} is formalized in full.
 
 \phantomsection
 \addcontentsline{toc}{section}{Author contributions and use of AI}
@@ -1574,6 +1932,11 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 F.~Ambro, \doi{10.2478/s11533-006-0013-x}{The set of toric minimal log
 discrepancies}, Cent. Eur. J. Math. \textbf{4} (2006), no.~3, 358--370.
 
+\bibitem{BS}
+C.~Birkar and V.~V. Shokurov,
+\doi{10.1515/crelle.2010.008}{Mld's vs thresholds and flips},
+J. Reine Angew. Math. \textbf{638} (2010), 209--234.
+
 \bibitem{Ch}
 C.~Chevalley, \emph{Invariants of finite groups generated by reflections},
 Amer. J. Math. \textbf{77} (1955), 778--782.
@@ -1587,6 +1950,11 @@ Invent. Math. \textbf{173} (2008), 23--121.
 D.~A. Cox, J.~B. Little and H.~K. Schenck, \emph{Toric Varieties},
 Graduate Studies in Mathematics \textbf{124}, American Mathematical
 Society, Providence, RI, 2011.
+
+\bibitem{dFD}
+T.~de Fernex and R.~Docampo,
+\doi{10.4171/JEMS/430}{Jacobian discrepancies and rational singularities},
+J. Eur. Math. Soc. \textbf{16} (2014), no.~1, 165--199.
 
 \bibitem{EM}
 L.~Ein and M.~Musta\c{t}\u{a},
@@ -1612,17 +1980,33 @@ Soci\'et\'e Math\'ematique de France, Paris, 2005.
 \bibitem{HLL}
 J.~Han, J.~Liu and Y.~Luo, \doi{10.1016/j.aim.2025.110457}{ACC for
 minimal log discrepancies of terminal threefolds}, Adv. Math.
-\textbf{480} (2025), Paper No.~110457.
+\textbf{480} (2025), Paper No.~110457. Appendix numbering follows
+\href{https://arxiv.org/abs/2202.05287v2}{arXiv:2202.05287v2}.
+
+\bibitem{HLQ}
+J.~Han, J.~Liu and L.~Qi,
+\href{https://arxiv.org/abs/2408.15090}{\emph{ACC for local volumes}},
+arXiv:2408.15090 (2024).
 
 \bibitem{Hir}
 H.~Hironaka, \emph{Resolution of singularities of an algebraic variety
 over a field of characteristic zero. I, II}, Ann. of Math. (2)
 \textbf{79} (1964), 109--203, 205--326.
 
+\bibitem{Ish}
+S.~Ishii,
+\doi{10.1007/s40879-018-0217-1}{Finite determination conjecture for
+Mather--Jacobian minimal log discrepancies and its applications},
+Eur. J. Math. \textbf{4} (2018), no.~4, 1433--1475.
+
 \bibitem{Kaw}
 M.~Kawakita, \doi{10.1112/jlms.70510}{Minimal log discrepancies on
 smooth threefolds}, J. Lond. Math. Soc. (2) \textbf{113} (2026),
 no.~3, Paper No.~e70510.
+
+\bibitem{KawFixed}
+M.~Kawakita, \doi{10.1090/jag/866}{Minimal log discrepancies on a
+fixed threefold}, J. Algebraic Geom. \textbf{35} (2026), no.~4, 643--670.
 
 \bibitem{Kol}
 J.~Koll\'ar, \emph{Lectures on Resolution of Singularities},
@@ -1632,6 +2016,11 @@ Princeton, NJ, 2007.
 \bibitem{Liu}
 J.~Liu, \href{https://jihaoliu.org/abs/2611.0024/}{\emph{ACC for minimal log
 discrepancies in dimension three, III}}, preprint, liuxiv:2611.0024 (2026).
+
+\bibitem{LiuLine}
+J.~Liu, \href{https://jihaoliu.org/abs/2612.0057/}{\emph{A counterexample to
+uniform linearity of minimal log discrepancies on threefolds}},
+preprint, liuxiv:2612.0057 (2026).
 
 \bibitem{MN}
 M.~Musta\c{t}\u{a} and Y.~Nakamura,
@@ -1644,6 +2033,18 @@ Society, Providence, RI, 2018, 287--306.
 Y.~Nakamura and K.~Shibata, \doi{10.14231/AG-2022-007}{Inversion of
 adjunction for quotient singularities}, Algebr. Geom. \textbf{9}
 (2022), no.~2, 214--251.
+
+\bibitem{PWthree}
+Q.~Peng and P.~Wu, \doi{10.5281/zenodo.25709133}{ACC and uniform
+bounds for minimal log discrepancies on all complex klt threefold
+germs without index bounds and on smooth and tame quotient germs in
+large positive characteristic for each fixed \(d\ge2\) and at all
+primes for \(d=2\)}, preprint (2026).
+
+\bibitem{PWfour}
+Q.~Peng and P.~Wu, \doi{10.5281/zenodo.25710299}{ACC and uniform
+bounds for minimal log discrepancies on fixed klt fourfolds and
+crepant lci quotients}, preprint (2026).
 
 \bibitem{PR}
 A.~Parusi\'nski and G.~Rond,

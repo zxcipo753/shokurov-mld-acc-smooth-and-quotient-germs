@@ -10,7 +10,7 @@ authors:
   - given-names: "Peiwei"
     family-names: "Wu"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-28"
 repository-code: "https://github.com/zxcipo753/shokurov-mld-acc-smooth-and-quotient-germs"
 license: CC-BY-4.0

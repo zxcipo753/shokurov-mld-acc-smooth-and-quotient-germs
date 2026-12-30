@@ -13,14 +13,16 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "version": "1.0.1",
   "publication_date": "2026-12-28",
-  "description": "For every fixed dimension d ≥ 2, we prove the ascending chain condition for minimal log discrepancies at closed points of smooth complex germs and finite quotient germs with boundary coefficients and ideal exponents in a fixed set satisfying the descending chain condition. We bound the ambient log discrepancy of a computing divisor or a negative witness on the quotient independently of the group order. We also prove uniform ideal-adic constancy. The proof gives a linear bound for the codimension needed to satisfy simultaneous order inequalities and compares contact loci for varying cyclic inertia groups. The results extend to Q-Gorenstein germs admitting a proper small birational morphism from a variety with quotient singularities, including Q-Gorenstein toric germs, under the condition that K_X + B is real Cartier. For normal local complete intersections we obtain the ascending chain condition and uniform ideal-adic constancy for ideal products, together with an intrinsic discrepancy bound on each fixed Kawamata log terminal germ. The first stage of the Lean 4 companion Contacts proves the discrete bound for shifted monomial generators and results on monomial scores on positive cyclic lattices.",
+  "description": "For each dimension d ≥ 2, minimal log discrepancies at closed points of smooth complex germs and finite quotient germs satisfy the ascending chain condition for boundaries and ideal products with coefficients in a fixed positive DCC set. The ambient log discrepancy of some computing divisor or negative witness on the quotient is bounded independently of group order. We prove uniform ideal-adic constancy with fixed boundary and exponents, and a one-sided perturbation estimate giving ACC for finite thresholds at nonnegative DCC levels. A linear bound for simultaneous contact orders and their codimension is independent of the number of lists. For reduced complex schemes of fixed pure dimension d ≥ 1, bounded jets at a closed point determine nonnegative Mather–Jacobian minimal log discrepancies and detect negativity, also with DCC ideal products nonzero on every component. Applications include small models with quotient singularities, toric germs and normal local complete intersections. The partial Lean 4 companion treats monomial contact costs with a fixed number of lists and monomial scores on positive cyclic lattices.",
   "keywords": [
     "minimal log discrepancy",
     "ascending chain condition",
     "quotient singularities",
     "jet schemes",
-    "local complete intersections"
-  ]
+    "local complete intersections",
+    "Mather–Jacobian discrepancies"
+  ],
+  "notes": "The source revision extends the published computation and constancy results by a uniform perturbation estimate, coordinatewise contact bounds, finite determination by jets and an intrinsic bound in fixed families of normal local complete intersections. The first release date is December 28, 2026.",
+  "version": "1.0.2"
 }
